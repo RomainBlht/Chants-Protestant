@@ -41,7 +41,8 @@ with pdfplumber.open(PDF) as pdf:
                 pb.append(f"page {c['page_pdf']} au lieu de {pno} (ordre différent)")
             if c["numero"] != num:
                 pb.append(f"numéro {c['numero']} au lieu de {num}")
-            if titre and c["titre"] != titre:
+            # un titre corrigé à la demande du responsable est signalé dans « note »
+            if titre and c["titre"] != titre and f"ancien titre : « {titre} »" not in c.get("note", ""):
                 pb.append(f"titre « {c['titre']} » au lieu de « {titre} »")
             if pb:
                 ok = False

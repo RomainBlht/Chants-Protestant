@@ -24,7 +24,12 @@ expliquer ce qu'on fait.
 
 ## Où sont les données
 
-- `chants.pdf` : la référence (version « HC-Reflets-Paroles » du 1er juin 2020).
+- `chants.pdf` : la référence (version « HC-Reflets-Paroles » du 1er juin 2020) pour HEC 1-271 et Reflets 1-270.
+- `reflets4-paroles.pdf` : PDF « Paroles des chants » de https://reflets4.com (février 2026), Reflets 1 à 320.
+  Référence pour les **nouveaux Reflets (271 et suivants)**, publiés chaque année en vue du recueil
+  Reflets 4 (prévu en 2028) ; leur numérotation fait suite à Reflets 270. Les 13 titres corrigés de
+  Reflets 1-270 viennent aussi de ce PDF (ancien titre gardé dans `note`). Les autres écarts de
+  paroles entre les deux PDF sont listés dans `docs/ECARTS_REFLETS_2026.md` (non appliqués).
 - `data/chants.json` : **la source de vérité du site**. Une liste de chants :
 
 ```json
@@ -101,5 +106,8 @@ publié et l'ancienne version reste en ligne. Réglages Vercel : `vercel.json`.
   `src/sw.js` (mise en cache de tout le site pour le hors-ligne), `src/icones/` (logo fourni par le
   responsable : croix et note de musique ; ne pas le redessiner).
 - `scripts/extraire_pdf.py`, `scripts/comparer_pdf.py` — extraction initiale et contrôle face au PDF.
+- `scripts/extraire_reflets4.py` — extraction des nouveaux Reflets depuis le PDF de reflets4.com, dans
+  un fichier à part (ex. `python3 scripts/extraire_reflets4.py reflets4-paroles.pdf 321 340 /tmp/n.json`),
+  à relire puis à ajouter à la fin du bloc Reflets. Refrains = texte en italique dans ce PDF.
 
 Aucune dépendance à installer pour le site : Node.js suffit.
