@@ -1,0 +1,369 @@
+#!/usr/bin/env node
+// Génère le site statique dans dist/ à partir de data/chants.json.
+//   npm run build                     (site servi à la racine d'un domaine)
+//   BASE=/Chants-Protestant/ npm run build   (site servi dans un sous-dossier, ex. GitHub Pages)
+//
+// Aucune dépendance : uniquement Node.js.
+
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = join(ROOT, "dist");
+const SRC = join(ROOT, "src");
+let BASE = process.env.BASE || "/";
+if (!BASE.startsWith("/")) BASE = "/" + BASE;
+if (!BASE.endsWith("/")) BASE += "/";
+
+const NOM_SITE = "Recueil de chants";
+const RECUEILS = [
+  { id: "HEC", slug: "hec", nom: "HEC", long: "Hymnes et Cantiques" },
+  { id: "Reflets", slug: "reflets", nom: "Reflets", long: "Reflets" },
+];
+
+rmSync(DIST, { recursive: true, force: true });
+const chants = JSON.parse(readFileSync(join(ROOT, "data", "chants.json"), "utf8"));
+
+// ---------------------------------------------------------------- utilitaires
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const url = (...parts) => BASE + parts.filter((p) => p !== "" && p !== undefined).join("/") + (parts.length ? "/" : "");
+const urlChant = (rec, n) => url(rec.slug, String(n));
+
+function ecrire(chemin, contenu) {
+  const f = join(DIST, chemin);
+  mkdirSync(dirname(f), { recursive: true });
+  writeFileSync(f, contenu);
+}
+
+// ---------------------------------------------------------------- données par recueil
+const parRecueil = new Map(RECUEILS.map((r) => [r.id, []]));
+for (const c of chants) {
+  if (!parRecueil.has(c.recueil)) throw new Error(`Recueil inconnu : ${c.recueil}`);
+  parRecueil.get(c.recueil).push(c);
+}
+
+// ---------------------------------------------------------------- styles et scripts (hachés pour le cache)
+const css = readFileSync(join(SRC, "style.css"), "utf8");
+const js = readFileSync(join(SRC, "app.js"), "utf8");
+const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 10);
+const cssNom = `assets/style.${hash(css)}.css`;
+const jsNom = `assets/app.${hash(js)}.js`;
+
+// ---------------------------------------------------------------- icônes (SVG en ligne)
+const ICONES = {
+  accueil: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  recherche: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  diese: '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+  theme: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  gauche: '<path d="m15 18-6-6 6-6"/>',
+  droite: '<path d="m9 18 6-6-6-6"/>',
+};
+const icone = (nom) =>
+  `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONES[nom]}</svg>`;
+
+// numéros existants en plages compactes : [1,2,3,5] -> [[1,3],[5,5]]
+function plages(nums) {
+  const out = [];
+  for (const n of nums) {
+    const d = out[out.length - 1];
+    if (d && n === d[1] + 1) d[1] = n;
+    else out.push([n, n]);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- gabarit commun
+function page({ titre, description = "", corps, recueil = null, type, extraHead = "" }) {
+  const accent = recueil ? recueil.slug : "neutre";
+  return `<!DOCTYPE html>
+<html lang="fr" data-recueil="${accent}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(titre)}</title>
+${description ? `<meta name="description" content="${esc(description)}">` : ""}
+<meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1814" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="${BASE}manifest.webmanifest">
+<link rel="icon" href="${BASE}icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${BASE}icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chants">
+<link rel="stylesheet" href="${BASE}${cssNom}">
+<script>
+  // appliqué avant l'affichage pour éviter un flash : thème et taille du texte
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "clair" || t === "sombre") document.documentElement.dataset.theme = t;
+      var z = parseFloat(localStorage.getItem("taille"));
+      if (z) document.documentElement.style.setProperty("--taille", z);
+    } catch (e) {}
+  })();
+</script>
+${extraHead}
+</head>
+<body data-page="${type}" data-base="${BASE}">
+<header class="barre">
+  <a class="barre-btn" href="${BASE}" aria-label="Accueil">${icone("accueil")}</a>
+  <span class="barre-titre">${recueil ? esc(recueil.nom) : esc(NOM_SITE)}</span>
+  <button class="barre-btn" type="button" data-action="aller" aria-label="Aller à un numéro">${icone("diese")}</button>
+  <a class="barre-btn" href="${BASE}recherche/" aria-label="Rechercher">${icone("recherche")}</a>
+  <button class="barre-btn" type="button" data-action="theme" aria-label="Changer le thème (clair / sombre)">${icone("theme")}</button>
+</header>
+<main id="contenu">
+${corps}
+</main>
+<dialog id="dialogue-numero" aria-labelledby="dn-titre">
+  <form method="dialog" class="aller">
+    <h2 id="dn-titre">Aller au chant n°</h2>
+    <div class="choix-recueil" role="radiogroup" aria-label="Recueil">
+      ${RECUEILS.map(
+        (r) =>
+          `<label class="choix choix-${r.slug}"><input type="radio" name="recueil" value="${r.slug}"${
+            recueil && recueil.id === r.id ? " checked" : ""
+          }><span>${esc(r.nom)}</span></label>`
+      ).join("")}
+    </div>
+    <input class="aller-numero" name="numero" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="N°" aria-label="Numéro du chant">
+    <p class="aller-message" role="status" aria-live="polite"></p>
+    <div class="aller-actions">
+      <button type="button" class="btn-secondaire" data-action="fermer">Annuler</button>
+      <button type="submit" class="btn-principal" value="ok">Ouvrir</button>
+    </div>
+  </form>
+</dialog>
+<script>window.RECUEILS=${JSON.stringify(
+    Object.fromEntries(RECUEILS.map((r) => [r.slug, { nom: r.nom, plages: plages(parRecueil.get(r.id).map((c) => c.numero)) }]))
+  )};</script>
+<script src="${BASE}${jsNom}" defer></script>
+</body>
+</html>
+`;
+}
+
+// ---------------------------------------------------------------- formulaire « aller au numéro » intégré
+function formulaireNumero(recueilDefaut) {
+  return `<form class="aller aller-inline" data-aller-inline>
+  <label class="aller-label" for="num-${recueilDefaut ? recueilDefaut.slug : "accueil"}">Aller au chant n°</label>
+  <div class="aller-ligne">
+    ${
+      recueilDefaut
+        ? `<input type="hidden" name="recueil" value="${recueilDefaut.slug}">`
+        : `<div class="choix-recueil" role="radiogroup" aria-label="Recueil">${RECUEILS.map(
+            (r, i) =>
+              `<label class="choix choix-${r.slug}"><input type="radio" name="recueil" value="${r.slug}"${i === 0 ? " checked" : ""}><span>${esc(
+                r.nom
+              )}</span></label>`
+          ).join("")}</div>`
+    }
+    <input id="num-${recueilDefaut ? recueilDefaut.slug : "accueil"}" class="aller-numero" name="numero" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="N°">
+    <button type="submit" class="btn-principal">Ouvrir</button>
+  </div>
+  <p class="aller-message" role="status" aria-live="polite"></p>
+</form>`;
+}
+
+// ---------------------------------------------------------------- pages
+// Accueil
+ecrire(
+  "index.html",
+  page({
+    titre: NOM_SITE,
+    description: "Les paroles des chants des recueils Hymnes et Cantiques (HEC) et Reflets.",
+    type: "accueil",
+    corps: `<h1 class="accueil-titre">${esc(NOM_SITE)}</h1>
+<nav class="gros-boutons" aria-label="Recueils">
+  ${RECUEILS.map(
+    (r) => `<a class="gros-bouton gros-${r.slug}" href="${url(r.slug)}">
+    <span class="gros-nom">${esc(r.nom)}</span>
+    <span class="gros-detail">${r.long !== r.nom ? esc(r.long) + " · " : ""}${parRecueil.get(r.id).length} chants</span>
+  </a>`
+  ).join("\n  ")}
+</nav>
+${formulaireNumero(null)}
+<form class="recherche-accueil" action="${BASE}recherche/" role="search">
+  <label for="q-accueil" class="aller-label">Rechercher un titre ou des paroles</label>
+  <div class="aller-ligne">
+    <input id="q-accueil" name="q" type="search" placeholder="ex. grâce, Jésus notre…" autocomplete="off">
+    <button type="submit" class="btn-principal">Chercher</button>
+  </div>
+</form>
+<p class="pied">Fonctionne sans connexion une fois ouvert. Ajoutez-le à l’écran d’accueil de votre téléphone.</p>`,
+  })
+);
+
+// Listes et chants
+for (const rec of RECUEILS) {
+  const liste = parRecueil.get(rec.id);
+  ecrire(
+    join(rec.slug, "index.html"),
+    page({
+      titre: `${rec.nom} — ${NOM_SITE}`,
+      description: `${rec.long} : ${liste.length} chants.`,
+      recueil: rec,
+      type: "liste",
+      corps: `<h1 class="liste-titre">${esc(rec.long)}</h1>
+${formulaireNumero(rec)}
+<ol class="liste">
+${liste
+  .map(
+    (c) =>
+      `  <li id="n${c.numero}"><a href="${urlChant(rec, c.numero)}"><span class="num">${c.numero}</span><span class="titre">${esc(c.titre)}</span></a></li>`
+  )
+  .join("\n")}
+</ol>`,
+    })
+  );
+
+  liste.forEach((c, i) => {
+    const prec = liste[i - 1];
+    const suiv = liste[i + 1];
+    const sections = c.sections
+      .map((s) => {
+        const lignes = s.lignes.map((l) => `<span class="ligne">${esc(l)}</span>`).join("\n");
+        if (s.type === "refrain")
+          return `<div class="section refrain" role="group" aria-label="Refrain"><p>${lignes}</p></div>`;
+        if (s.type === "pont") return `<div class="section pont" role="group" aria-label="Pont"><p>${lignes}</p></div>`;
+        const num = Number.isInteger(s.numero) ? `<span class="couplet-num" aria-label="Couplet ${s.numero}">${s.numero}.</span>` : "";
+        return `<div class="section couplet${num ? " numerote" : ""}">${num}<p>${lignes}</p></div>`;
+      })
+      .join("\n");
+    const premiereLigne = c.sections[0]?.lignes[0] || "";
+    ecrire(
+      join(rec.slug, String(c.numero), "index.html"),
+      page({
+        titre: `${rec.nom} ${c.numero} — ${c.titre}`,
+        description: premiereLigne,
+        recueil: rec,
+        type: "chant",
+        corps: `<article class="chant" data-recueil="${rec.slug}" data-numero="${c.numero}">
+<header class="chant-entete">
+  <p class="chant-recueil"><a href="${url(rec.slug)}#n${c.numero}">${esc(rec.nom)}</a></p>
+  <h1><span class="chant-num">${c.numero}</span> <span class="chant-titre">${esc(c.titre)}</span></h1>
+</header>
+<div class="paroles">
+${sections}
+</div>
+${c.copyright ? `<p class="copyright">${esc(c.copyright)}</p>` : ""}
+</article>
+<nav class="nav-chant" aria-label="Chant précédent ou suivant, taille du texte">
+  ${
+    prec
+      ? `<a class="nav-prec" href="${urlChant(rec, prec.numero)}" rel="prev" aria-label="Chant précédent : ${prec.numero}">${icone("gauche")}<span>${prec.numero}</span></a>`
+      : `<span class="nav-prec vide"></span>`
+  }
+  <div class="taille" role="group" aria-label="Taille du texte">
+    <button type="button" data-action="taille-moins" aria-label="Réduire le texte">A<small>−</small></button>
+    <button type="button" data-action="taille-plus" aria-label="Agrandir le texte">A<small>+</small></button>
+  </div>
+  ${
+    suiv
+      ? `<a class="nav-suiv" href="${urlChant(rec, suiv.numero)}" rel="next" aria-label="Chant suivant : ${suiv.numero}"><span>${suiv.numero}</span>${icone("droite")}</a>`
+      : `<span class="nav-suiv vide"></span>`
+  }
+</nav>`,
+      })
+    );
+  });
+}
+
+// Recherche
+ecrire(
+  join("recherche", "index.html"),
+  page({
+    titre: `Recherche — ${NOM_SITE}`,
+    type: "recherche",
+    corps: `<h1 class="liste-titre">Recherche</h1>
+<form class="recherche" role="search" onsubmit="return false">
+  <label for="q" class="aller-label">Titre ou paroles (les accents et majuscules ne comptent pas)</label>
+  <input id="q" name="q" type="search" autocomplete="off" placeholder="ex. grâce, Jésus notre…" autofocus>
+</form>
+<p class="recherche-etat" role="status" aria-live="polite"></p>
+<ol class="resultats"></ol>
+<noscript><p>La recherche nécessite JavaScript.</p></noscript>`,
+  })
+);
+
+// Page introuvable (aussi utilisée hors ligne)
+ecrire(
+  "404.html",
+  page({
+    titre: `Page introuvable — ${NOM_SITE}`,
+    type: "introuvable",
+    corps: `<h1 class="liste-titre">Page introuvable</h1>
+<p>Ce chant ou cette page n’existe pas.</p>
+<p><a class="btn-principal" href="${BASE}">Retour à l’accueil</a></p>`,
+  })
+);
+
+// Index de recherche : titre + lignes, par chant
+const index = chants.map((c) => {
+  const rec = RECUEILS.find((r) => r.id === c.recueil);
+  return { r: rec.slug, n: c.numero, t: c.titre, l: c.sections.flatMap((s) => s.lignes) };
+});
+const indexJson = JSON.stringify(index);
+const indexNom = `recherche.${hash(indexJson)}.json`;
+ecrire(indexNom, indexJson);
+
+// Styles et script
+ecrire(cssNom, css);
+ecrire(jsNom, js.replace("__INDEX_RECHERCHE__", BASE + indexNom));
+
+// Icônes
+cpSync(join(SRC, "icones"), join(DIST, "icones"), { recursive: true });
+
+// Manifeste (application installable)
+ecrire(
+  "manifest.webmanifest",
+  JSON.stringify(
+    {
+      name: NOM_SITE,
+      short_name: "Chants",
+      description: "Paroles des chants HEC et Reflets, disponibles hors ligne.",
+      lang: "fr",
+      start_url: BASE,
+      scope: BASE,
+      display: "standalone",
+      background_color: "#f7f1e6",
+      theme_color: "#f7f1e6",
+      icons: [
+        { src: `${BASE}icones/icone-192.png`, sizes: "192x192", type: "image/png" },
+        { src: `${BASE}icones/icone-512.png`, sizes: "512x512", type: "image/png" },
+        { src: `${BASE}icones/icone-maskable-512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
+      ],
+    },
+    null,
+    1
+  )
+);
+
+// Service worker : met en cache TOUT le site pour l'usage hors ligne
+const pages = [
+  "",
+  "recherche/",
+  "404.html",
+  ...RECUEILS.flatMap((r) => [`${r.slug}/`, ...parRecueil.get(r.id).map((c) => `${r.slug}/${c.numero}/`)]),
+];
+const fichiers = [cssNom, jsNom, indexNom, "manifest.webmanifest", "icones/icone.svg", "icones/icone-192.png", "icones/icone-180.png"];
+const precache = [...fichiers, ...pages].map((p) => BASE + p);
+const version = hash(css + js + indexJson + JSON.stringify(chants) + BASE + readFileSync(join(SRC, "sw.js"), "utf8") + readFileSync(join(ROOT, "scripts", "build.mjs"), "utf8"));
+ecrire(
+  "sw.js",
+  readFileSync(join(SRC, "sw.js"), "utf8")
+    .replace("__VERSION__", version)
+    .replace("__BASE__", BASE)
+    .replace("__PRECACHE__", JSON.stringify(precache))
+);
+
+// Fichiers pour les hébergeurs
+ecrire(".nojekyll", "");
+
+console.log(
+  `✓ Site généré dans dist/ (base « ${BASE} ») : ${pages.length} pages, ` +
+    RECUEILS.map((r) => `${r.nom} ${parRecueil.get(r.id).length}`).join(", ") +
+    `, version ${version}`
+);

@@ -1,0 +1,103 @@
+# Recueil de chants — consignes pour Claude
+
+## Rôle du site
+
+Site web statique (sans serveur ni base de données) qui affiche les paroles des chants de l'église,
+**pensé d'abord pour le téléphone** : pendant le culte, chacun ouvre le site et suit les paroles du
+chant annoncé (« HEC 245 », « Reflets 12 »). Il fonctionne hors ligne (PWA) et peut être ajouté à
+l'écran d'accueil. Pas de pubs, pas de traceurs, pas de compte.
+
+Le responsable du recueil n'est **pas développeur** : lui parler en français, simplement, et lui
+expliquer ce qu'on fait.
+
+## Règles absolues sur le contenu
+
+1. **Deux recueils séparés : `HEC` et `Reflets`.** On ne les mélange jamais. Dans `data/chants.json`,
+   tous les chants HEC viennent d'abord, puis tous les chants Reflets.
+2. **Chaque chant garde son numéro**, exactement celui du recueil (du PDF pour les chants qui en viennent).
+3. **Ordre strict** : dans chaque recueil, les chants sont rangés par numéro croissant, comme dans le PDF.
+4. **Paroles reprises telles quelles** : aucune correction, reformulation, modernisation ni ajout.
+   Si un mot est illisible ou douteux (photo floue, OCR incertain), **le signaler au responsable au lieu
+   de deviner**. Une correction n'est faite que si le responsable la demande explicitement.
+5. **Garder la structure** : titre, couplets numérotés, refrain (bien repéré), pont s'il y en a un,
+   et les retours à la ligne de chaque vers.
+
+## Où sont les données
+
+- `chants.pdf` : la référence (version « HC-Reflets-Paroles » du 1er juin 2020).
+- `data/chants.json` : **la source de vérité du site**. Une liste de chants :
+
+```json
+{
+  "recueil": "Reflets",            // "HEC" ou "Reflets"
+  "numero": 12,                    // entier ≥ 1, unique dans son recueil
+  "titre": "…",
+  "sections": [
+    { "type": "refrain", "lignes": ["…", "…"] },
+    { "type": "couplet", "numero": 1, "lignes": ["…", "…"] },
+    { "type": "couplet", "lignes": ["…"] },          // couplet sans numéro : pas de champ "numero"
+    { "type": "pont", "lignes": ["…"] }
+  ],
+  "copyright": "© …",              // facultatif : mention de droits, affichée en petit
+  "page_pdf": 287,                 // seulement pour les chants issus du PDF
+  "note": "…"                      // facultatif : remarque interne (non affichée)
+}
+```
+
+  - Les sections sont dans l'ordre où elles sont imprimées. Un refrain imprimé une seule fois n'est
+    **pas** recopié après chaque couplet ; un rappel imprimé (ex. « À toi la gloire… ») est une
+    section `refrain` à part.
+  - Une ligne = un vers (une ligne du recueil). Apostrophes : garder celles de la source (’ ou ').
+- `data/rapport_extraction.json` et `docs/RAPPORT_EXTRACTION.md` : rapport de l'extraction initiale
+  (anomalies du PDF et décisions prises).
+
+## Ajouter un chant (marche à suivre)
+
+Le responsable donne les paroles en texte, en photo ou en PDF.
+
+1. **Demander dans quel recueil il va (HEC ou Reflets) et quel numéro il porte.** Ne jamais deviner.
+2. **Vérifier que ce numéro n'est pas déjà pris** dans ce recueil (chercher `"recueil": "…", "numero": N`
+   dans `data/chants.json`). S'il est pris, le dire au responsable et attendre sa décision.
+3. Retranscrire les paroles **mot pour mot** (règle 4). Photo ou scan : lire attentivement et lister
+   au responsable chaque mot incertain plutôt que de le deviner. Repérer titre, couplets numérotés,
+   refrain, pont.
+4. **Insérer le chant au bon endroit** : dans le bloc de son recueil, entre le numéro inférieur et le
+   numéro supérieur (pas à la fin du fichier). Pas de champ `page_pdf` pour un chant hors PDF.
+5. **Relancer les vérifications** : `npm run verifier`, puis `npm run build`. Tout doit être ✓.
+6. Montrer au responsable le chant tel qu'il apparaîtra (relire avec lui), puis enregistrer
+   (commit) et mettre en ligne.
+
+**Corriger un chant** : même principe — ne modifier que ce que le responsable demande, puis
+`npm run verifier` et `npm run build`.
+
+⚠ Ne pas relancer `scripts/extraire_pdf.py` sur `data/chants.json` : il écraserait les ajouts et
+corrections faits depuis. (Pour comparer avec le PDF, l'écrire dans un autre fichier.)
+
+## Commandes
+
+| Action | Commande |
+|---|---|
+| Vérifier les données (après **chaque** modification) | `npm run verifier` |
+| Générer le site dans `dist/` | `npm run build` |
+| Tester le site en local (http://localhost:8080) | `npm run dev` |
+| Comparer les données au PDF (nombre, numéros, titres, ordre) | `python3 scripts/comparer_pdf.py` (requiert `pip install pdfplumber`) |
+
+**Mettre en ligne** : enregistrer les modifications sur la branche `main` du dépôt GitHub
+(`git add -A && git commit -m "…" && git push origin main`, ou via une pull request fusionnée).
+Le workflow `.github/workflows/deploy.yml` vérifie les données, génère le site et le publie
+automatiquement sur GitHub Pages (une à deux minutes). Si la vérification échoue, rien n'est publié.
+Le site est aussi prêt pour Vercel (`vercel.json`) ou Netlify (`netlify.toml`).
+
+## Organisation du code
+
+- `scripts/verifier.mjs` — contrôle de `data/chants.json` (JSON valide, recueils non mélangés,
+  numéros ni en double ni mal ordonnés, chaque chant a un titre et au moins une section).
+- `scripts/build.mjs` — génère le site statique (une page par chant : `/hec/12/`, `/reflets/12/`,
+  listes, recherche, page 404, manifeste PWA, service worker). Variable `BASE` si le site est servi
+  dans un sous-dossier (ex. `BASE=/Chants-Protestant/` pour GitHub Pages).
+- `scripts/serve.mjs` — petit serveur local. `scripts/icones.mjs` — génère les icônes PNG.
+- `src/style.css`, `src/app.js` (thème, taille du texte, accès par numéro, recherche, écran allumé),
+  `src/sw.js` (mise en cache de tout le site pour le hors-ligne), `src/icones/`.
+- `scripts/extraire_pdf.py`, `scripts/comparer_pdf.py` — extraction initiale et contrôle face au PDF.
+
+Aucune dépendance à installer pour le site : Node.js suffit.

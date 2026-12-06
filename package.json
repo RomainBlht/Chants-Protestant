@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "verifier": "node scripts/verifier.mjs"
+    "verifier": "node scripts/verifier.mjs",
+    "build": "node scripts/verifier.mjs && node scripts/build.mjs",
+    "dev": "node scripts/verifier.mjs && node scripts/build.mjs && node scripts/serve.mjs"
   }
 }
