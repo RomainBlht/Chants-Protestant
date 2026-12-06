@@ -17,6 +17,17 @@ Résumé :
 - 4 mentions de droits différentes ;
 - des écarts de majuscules accentuées (50 chants) et de marques de répétition (27 chants).
 
+## Corrections appliquées (6 décembre 2026, à la demande du responsable)
+
+Les écarts suivants du tableau 2 **ont été corrigés** sur le site, d'après le PDF 2026 :
+16, 22, 49, 61, 78, 80, 82 (seulement la 2e fois : « De toi je parle » ; la 1re reste « De lui »),
+96, 101 (« La mer est immense » ; « que ferions-nous » est gardé au couplet 2), 109, 117, 135, 137,
+148, 166, 168, 184 (ligne « Ton dernier repas… » retirée), 187, 267, et 122 (seulement « Jésus-Christ
+est descendu », seule forme avec trait d'union dans le PDF 2026).
+
+Non corrigé, en attente de décision : **180** (le PDF 2026 ajoute une 2e version « vous » du chant),
+**98-99-100** (erreur du PDF 2020, § 1), **165** (mention de droits), et les autres lignes des tableaux.
+
 ## 1. Erreur importante : Reflets 98, 99 et 100
 
 Le PDF de 2020, et donc le site, a un décalage :
