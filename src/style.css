@@ -95,7 +95,7 @@ main {
   top: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
   gap: 0.5rem;
   padding: calc(0.2rem + env(safe-area-inset-top)) 0.5rem 0.2rem 0.9rem;

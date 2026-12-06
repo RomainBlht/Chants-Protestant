@@ -5,7 +5,7 @@
 //
 // Aucune dépendance : uniquement Node.js.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -398,7 +398,11 @@ const pages = [
 ];
 const fichiers = [cssNom, jsNom, indexNom, "manifest.webmanifest", "icones/icone.svg", "icones/icone-32.png", "icones/icone-192.png", "icones/icone-180.png", ...POLICES];
 const precache = [...fichiers, ...pages].map((p) => BASE + p);
-const version = hash(css + js + indexJson + JSON.stringify(chants) + BASE + readFileSync(join(SRC, "sw.js"), "utf8") + readFileSync(join(ROOT, "scripts", "build.mjs"), "utf8"));
+// la version tient compte aussi des icônes et polices : les changer met à jour le cache des téléphones
+const binaires = createHash("sha256");
+for (const dossier of ["icones", "polices"])
+  for (const f of readdirSync(join(SRC, dossier)).sort()) binaires.update(f).update(readFileSync(join(SRC, dossier, f)));
+const version = hash(binaires.digest("hex") + css + js + indexJson + JSON.stringify(chants) + BASE + readFileSync(join(SRC, "sw.js"), "utf8") + readFileSync(join(ROOT, "scripts", "build.mjs"), "utf8"));
 ecrire(
   "sw.js",
   readFileSync(join(SRC, "sw.js"), "utf8")
