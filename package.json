@@ -1,0 +1,8 @@
+{
+  "name": "chants-protestant",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verifier": "node scripts/verifier.mjs"
+  }
+}

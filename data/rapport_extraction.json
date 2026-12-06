@@ -1,0 +1,204 @@
+[
+ {
+  "recueil": "HEC",
+  "numero": 11,
+  "page_pdf": 14,
+  "titre": "Quand nous voyons au ciel",
+  "alertes": [
+   "3 colonnes"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 44,
+  "page_pdf": 47,
+  "titre": "Accords angéliques",
+  "alertes": [
+   "couplets disposés en grille : lus ligne par ligne (1 2 3 4)"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 62,
+  "page_pdf": 65,
+  "titre": "Oui, nous avons au ciel",
+  "alertes": [
+   "ligne coupée entre deux colonnes : 'Le Dieu fort, tout-puissant, en qui notre âme espère,' | 'De ton cœur plein d’amour jaillissent comme un fleuve'"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 90,
+  "page_pdf": 93,
+  "titre": "Que ne puis-je, ô mon Dieu",
+  "alertes": [
+   "ligne coupée entre deux colonnes : 'Que ne puis-je, ô mon Dieu, Dieu de ma délivrance,' | 'Heureux quand, recueilli, Seigneur, devant ta face,'"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 128,
+  "page_pdf": 131,
+  "titre": "Chantons, chantons sans cesse",
+  "alertes": [
+   "3 colonnes"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 190,
+  "page_pdf": 193,
+  "titre": "Dans ce désert aride",
+  "alertes": [
+   "3 colonnes"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 199,
+  "page_pdf": 202,
+  "titre": "Partout avec Jésus !",
+  "alertes": [
+   "caractère inhabituel : 'Partout avec Jésus ! `'"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 202,
+  "page_pdf": 205,
+  "titre": "Pour le cœur travaillé",
+  "alertes": [
+   "numéros de couplets tels qu'imprimés : [1, 2, 2]"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 207,
+  "page_pdf": 210,
+  "titre": null,
+  "alertes": [
+   "numéro absent de la page : 207 déduit de la position (index du PDF)",
+   "titre absent de la page"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 241,
+  "page_pdf": 244,
+  "titre": "Jésus est ressuscité",
+  "alertes": [
+   "3 colonnes"
+  ]
+ },
+ {
+  "recueil": "HEC",
+  "numero": 242,
+  "page_pdf": 245,
+  "titre": "Pour la foi rien n'est impossible",
+  "alertes": [
+   "numéros de couplets tels qu'imprimés : [1, 2, 1, 2]"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 1,
+  "page_pdf": 275,
+  "titre": "À celui qui nous aime",
+  "alertes": [
+   "caractères invisibles (non affichés dans le PDF) écartés : 'ce'"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 11,
+  "page_pdf": 285,
+  "titre": "Attaché à, la croix pour moi",
+  "alertes": [
+   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 33,
+  "page_pdf": 307,
+  "titre": "Ensemble nous pouvons",
+  "alertes": [
+   "numéros de couplets tels qu'imprimés : [1, 2, 1]",
+   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 81,
+  "page_pdf": 355,
+  "titre": "Te ressembler, Jésus",
+  "alertes": [
+   "numéros de couplets tels qu'imprimés : [1, 2, 1]"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 86,
+  "page_pdf": 360,
+  "titre": "Torrents d’amour",
+  "alertes": [
+   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 98,
+  "page_pdf": 372,
+  "titre": "C’est auprès de Dieu",
+  "alertes": [
+   "aucune parole sur la page du PDF (page vide)",
+   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 133,
+  "page_pdf": 407,
+  "titre": "Nous te remercions",
+  "alertes": [
+   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 166,
+  "page_pdf": 440,
+  "titre": "Amazing grace",
+  "alertes": [
+   "numéros de couplets tels qu'imprimés : [1, 2, 3, 4, 1, 2, 3, 4]"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 221,
+  "page_pdf": 495,
+  "titre": "Lumière du monde",
+  "alertes": [
+   "caractères invisibles (non affichés dans le PDF) écartés : '.'"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 229,
+  "page_pdf": 503,
+  "titre": "Ouvrez vos cœurs",
+  "alertes": [
+   "strophe sans numéro dans un chant à couplets numérotés : 'En votre âme laissez-le lire'",
+   "strophe sans numéro dans un chant à couplets numérotés : \"N'attendez pas que, lassés,\""
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 241,
+  "page_pdf": 515,
+  "titre": "Que jamais je ne perde ma saveur",
+  "alertes": [
+   "strophe sans numéro dans un chant à couplets numérotés : 'Je veux être entre tes mains'"
+  ]
+ }
+]
