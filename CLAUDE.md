@@ -26,10 +26,11 @@ expliquer ce qu'on fait.
 
 - `chants.pdf` : la référence (version « HC-Reflets-Paroles » du 1er juin 2020) pour HEC 1-271 et Reflets 1-270.
 - `reflets4-paroles.pdf` : PDF « Paroles des chants » de https://reflets4.com (février 2026), Reflets 1 à 320.
-  Référence pour les **nouveaux Reflets (271 et suivants)**, publiés chaque année en vue du recueil
-  Reflets 4 (prévu en 2028) ; leur numérotation fait suite à Reflets 270. Les 13 titres corrigés de
-  Reflets 1-270 viennent aussi de ce PDF (ancien titre gardé dans `note`). Les autres écarts de
-  paroles entre les deux PDF sont listés dans `docs/ECARTS_REFLETS_2026.md` (non appliqués).
+  C'est **la version de référence de tous les Reflets** (1 à 320) : Reflets 1-270 ont été mis à jour
+  d'après lui le 6 décembre 2026 (chaque changement est décrit dans la `note` du chant). Les nouveaux
+  Reflets (271 et suivants) sont publiés chaque année en vue du recueil Reflets 4 (prévu en 2028) ;
+  leur numérotation fait suite à Reflets 270. Les seules différences gardées volontairement (accents
+  sur les majuscules, 101, 294) sont listées dans `docs/ECARTS_REFLETS_2026.md`.
 - `data/chants.json` : **la source de vérité du site**. Une liste de chants :
 
 ```json
@@ -37,6 +38,7 @@ expliquer ce qu'on fait.
   "recueil": "Reflets",            // "HEC" ou "Reflets"
   "numero": 12,                    // entier ≥ 1, unique dans son recueil
   "titre": "…",
+  "sous_titre": "(…)",             // facultatif : ligne imprimée sous le titre (référence biblique…), non chantée
   "sections": [
     { "type": "refrain", "lignes": ["…", "…"] },
     { "type": "couplet", "numero": 1, "lignes": ["…", "…"] },

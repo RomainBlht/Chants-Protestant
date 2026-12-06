@@ -339,6 +339,8 @@ dialog .aller-numero { font-size: 2.2rem; text-align: center; min-height: 3.5rem
 }
 .chant-titre { display: block; margin-top: 0.4rem; font-style: italic; font-size: calc(1.75rem * var(--taille)); }
 
+.chant-sous-titre { margin: 0.3rem 0 0; color: var(--texte-doux); font-style: italic; font-size: calc(1.05rem * var(--taille)); }
+
 .paroles { font-size: calc(1.35rem * var(--taille)); line-height: 1.45; }
 .section { margin: 0 0 1.2em; }
 .section p { margin: 0; }

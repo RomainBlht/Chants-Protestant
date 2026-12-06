@@ -13811,10 +13811,17 @@
      "Même Salomon dans sa gloire",
      "N’a pas revêtu sa parure."
     ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
+     "À Dieu seul..."
+    ]
    }
   ],
   "copyright": "© ARIAM Editions, Lausanne",
-  "page_pdf": 276
+  "page_pdf": 276,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (rappel du refrain)."
  },
  {
   "recueil": "Reflets",
@@ -13858,7 +13865,7 @@
  {
   "recueil": "Reflets",
   "numero": 4,
-  "titre": "À toi la gloire",
+  "titre": "À toi la gloire !",
   "sections": [
    {
     "type": "refrain",
@@ -13926,7 +13933,8 @@
     ]
    }
   ],
-  "page_pdf": 278
+  "page_pdf": 278,
+  "note": "Titre d'après le PDF reflets4.com 2026 (ancien titre : « À toi la gloire »)."
  },
  {
   "recueil": "Reflets",
@@ -14005,20 +14013,30 @@
   "titre": "Adorons le Seigneur",
   "sections": [
    {
+    "type": "refrain",
+    "lignes": [
+     "Adorons le Seigneur ; son éclat et sa beauté, ) x 2",
+     "Tout en lui est lumière et bonté. )"
+    ]
+   },
+   {
     "type": "couplet",
     "lignes": [
-     "Adorons le Seigneur ; son éclat et sa beauté,",
-     "Tout en lui est lumière et bonté.",
      "Dans la joie, au milieu de ton peuple,",
      "Ma bouche proclame ta louange,",
-     "Tu es Dieu et je t’appartiens.",
-     "Adorons le Seigneur, son éclat et sa beauté,",
-     "Tout en lui est lumière et bonté."
+     "Tu es Dieu et je t’appartiens."
+    ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
+     "Adorons le Seigneur..."
     ]
    }
   ],
   "copyright": "© 1984 Rolf Schneider / LTC",
-  "page_pdf": 281
+  "page_pdf": 281,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (refrain repéré, x 2, rappel)."
  },
  {
   "recueil": "Reflets",
@@ -14065,8 +14083,8 @@
     "numero": 3,
     "lignes": [
      "Vingt siècles ont passé depuis ce cri.",
-     "Quand Jésus rendit l’esprit,",
-     "“ Voici, tout est accompli. ”",
+     "Quand Jésus rendit l’Esprit,",
+     "« Voici, tout est accompli. »",
      "Oh_ ! Son amour sauve encore aujourd’hui",
      "Le pécheur qui vient à lui,",
      "Repentant, donnant sa vie."
@@ -14074,7 +14092,8 @@
    }
   ],
   "copyright": "© Harmony Musique",
-  "page_pdf": 282
+  "page_pdf": 282,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026. Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -14168,7 +14187,7 @@
  {
   "recueil": "Reflets",
   "numero": 11,
-  "titre": "Attaché à, la croix pour moi",
+  "titre": "Attaché à la croix pour moi",
   "sections": [
    {
     "type": "couplet",
@@ -14221,7 +14240,8 @@
     ]
    }
   ],
-  "page_pdf": 285
+  "page_pdf": 285,
+  "note": "Titre d'après le PDF reflets4.com 2026 (ancien titre : « Attaché à, la croix pour moi »)."
  },
  {
   "recueil": "Reflets",
@@ -14398,16 +14418,17 @@
     "type": "couplet",
     "lignes": [
      "C'est ton sang qui purifie,",
-     "c'est ton sang qui donne la vie,",
-     "c'est ton sang qui a coulé.",
+     "C'est ton sang qui donne la vie,",
+     "C'est ton sang qui a coulé.",
      "Oui, ton sang précieux m'a racheté :",
-     "je suis plus blanc, plus blanc que la neige que la neige !",
+     "Je suis plus blanc, plus blanc que la neige, que la neige !",
      "Ô Jésus, toi l’agneau immolé."
     ]
    }
   ],
   "copyright": "© 1985 Mercy Publishing / Copycare / LTC © Traduction 1987 LTC",
-  "page_pdf": 289
+  "page_pdf": 289,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026. Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -14467,10 +14488,10 @@
     "numero": 1,
     "lignes": [
      "Car Dieu a tant aimé le monde,",
-     "qu’il a donné son Fils unique,",
-     "afin que quiconque croit en lui",
-     "ne périsse pas,",
-     "mais qu’il ait la vie éternelle."
+     "Qu’il a donné son Fils unique,",
+     "Afin que quiconque croit en lui",
+     "Ne périsse pas,",
+     "Mais qu’il ait la vie éternelle."
     ]
    },
    {
@@ -14478,15 +14499,16 @@
     "numero": 2,
     "lignes": [
      "Car Dieu a tant aimé le monde,",
-     "qu’il a donné son Fils unique,",
-     "afin que quiconque croit en lui",
-     "ne périsse pas, ne périsse pas,",
-     "mais qu’il ait la vie éternelle."
+     "Qu’il a donné son Fils unique,",
+     "Afin que quiconque croit en lui",
+     "Ne périsse pas, ne périsse pas,",
+     "Mais qu’il ait la vie éternelle."
     ]
    }
   ],
   "copyright": "© Avec permission, tous droits réservés",
-  "page_pdf": 291
+  "page_pdf": 291,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -14539,7 +14561,7 @@
   "titre": "Change mon cœur, Seigneur",
   "sections": [
    {
-    "type": "couplet",
+    "type": "refrain",
     "lignes": [
      "Change mon cœur, Seigneur, et purifie-moi,",
      "Change mon cœur, Seigneur, que je sois comme toi."
@@ -14553,10 +14575,9 @@
     ]
    },
    {
-    "type": "couplet",
+    "type": "refrain",
     "lignes": [
-     "Change mon cœur, Seigneur, et purifie-moi,",
-     "Change mon cœur, Seigneur, que je sois comme toi."
+     "Change mon cœur..."
     ]
    },
    {
@@ -14567,15 +14588,15 @@
     ]
    },
    {
-    "type": "couplet",
+    "type": "refrain",
     "lignes": [
-     "Change mon cœur, Seigneur, et purifie-moi,",
-     "Change mon cœur, Seigneur, que je sois comme toi."
+     "Change mon cœur..."
     ]
    }
   ],
   "copyright": "© 1982 Mercy Publishing / Copycare / LTC © Traduction 1988 LTC",
-  "page_pdf": 294
+  "page_pdf": 294,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (refrain repéré, rappels)."
  },
  {
   "recueil": "Reflets",
@@ -14633,8 +14654,8 @@
     "numero": 1,
     "lignes": [
      "Cherchez d'abord le royaume de Dieu",
-     "et sa justice ;",
-     "et toutes choses vous seront données en plus.",
+     "Et sa justice ;",
+     "Et toutes choses vous seront données en plus.",
      "Allélu, Alléluia !"
     ]
    },
@@ -14649,8 +14670,8 @@
     "numero": 2,
     "lignes": [
      "L'homme ne vivra pas de pain seulement",
-     "mais de toutes paroles",
-     "qui sortent de la bouche de Dieu.",
+     "Mais de toutes paroles",
+     "Qui sortent de la bouche de Dieu.",
      "Allélu, Alléluia !"
     ]
    },
@@ -14663,7 +14684,7 @@
   ],
   "copyright": "© 1972 Maranatha ! Praise / Small Stone Media / LTC © Traduction 1986 JEM / LTC",
   "page_pdf": 296,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -14674,7 +14695,7 @@
     "type": "couplet",
     "lignes": [
      "Je désire sentir ta présence dans ma vie,",
-     "ton amour m’est indispensable.",
+     "Ton amour m’est indispensable.",
      "Je te dis tout : mes joies, mes problèmes, vraiment tout !",
      "Quand je te prie tu me réponds toujours,",
      "Le cœur ouvert tu me reçois ;",
@@ -14685,7 +14706,8 @@
    }
   ],
   "copyright": "© Musyfée",
-  "page_pdf": 297
+  "page_pdf": 297,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15098,38 +15120,39 @@
  {
   "recueil": "Reflets",
   "numero": 34,
-  "titre": "Éternel, fais-moi connaître...",
+  "titre": "Éternel, fais-moi connaître…",
   "sections": [
    {
     "type": "couplet",
     "lignes": [
      "Éternel, fais-moi connaître tes voies,",
-     "enseigne-moi tes sentiers.",
+     "Enseigne-moi tes sentiers.",
      "Conduis-moi dans ta vérité,",
-     "et instruis-moi, et instruis-moi."
+     "Et instruis-moi, et instruis-moi."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Car tu es le Dieu de mon salut,",
-     "tu es le Dieu de mon salut,",
-     "tu es toujours mon espérance,",
-     "tu es toujours mon espérance."
+     "Tu es le Dieu de mon salut,",
+     "Tu es toujours mon espérance,",
+     "Tu es toujours mon espérance."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Éternel, fais-moi connaître tes voies,",
-     "enseigne-moi tes sentiers.",
+     "Enseigne-moi tes sentiers.",
      "Conduis-moi dans ta vérité,",
-     "et instruis-moi, et instruis-moi."
+     "Et instruis-moi, et instruis-moi."
     ]
    }
   ],
   "copyright": "© 1979 Musikverlag Klaus Gerth, Asslar",
-  "page_pdf": 308
+  "page_pdf": 308,
+  "note": "Titre d'après le PDF reflets4.com 2026 (ancien titre : « Éternel, fais-moi connaître... »). Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15158,7 +15181,7 @@
     "numero": 2,
     "lignes": [
      "Tu n'as pas voulu répondre aux cris de ce jour-là :",
-     "“Descends donc de la croix, et nous croirons en toi !”",
+     "«Descends donc de la croix, et nous croirons en toi !»",
      "Tu t'es laissé descendre comme les autres morts ;",
      "Dans un sépulcre neuf, mis pour trois jours encore."
     ]
@@ -15189,7 +15212,8 @@
    }
   ],
   "copyright": "© ARIAM Editions, Lausanne",
-  "page_pdf": 309
+  "page_pdf": 309,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15323,18 +15347,18 @@
     "lignes": [
      "J’entrerai dans ses portes avec la joie dans mon cœur.",
      "Je viendrai louer le Seigneur.",
-     "Je dirai : “Voici le jour que l’Éternel a fait,",
+     "Je dirai : «Voici le jour que l’Éternel a fait,",
      "Qu’il soit pour nous tous un sujet de joie,",
      "Un sujet de joie, un sujet de joie,",
      "Qu’il soit pour nous tous un sujet de joie.",
      "Un sujet de joie, un sujet de joie,",
-     "Qu’il soit pour nous tous un sujet de joie.”"
+     "Qu’il soit pour nous tous un sujet de joie.»"
     ]
    }
   ],
   "copyright": "© 1976 Maranatha ! Praise / Small Stone Media / LTC © Traduction 1986 Pierre Lachat / LTC",
   "page_pdf": 313,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « J’entrerai dans tes portes »)."
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « J’entrerai dans tes portes »). Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15407,16 +15431,17 @@
     "type": "couplet",
     "lignes": [
      "Je louerai l’Éternel de tout mon cœur,",
-     "je raconterai toutes tes merveilles,",
-     "je chanterai ton nom.",
+     "Je raconterai toutes tes merveilles,",
+     "Je chanterai ton nom.",
      "Je louerai l’Éternel de tout mon cœur,",
-     "je ferai de toi le sujet de ma joie,",
+     "Je ferai de toi le sujet de ma joie,",
      "Alléluia !"
     ]
    }
   ],
   "copyright": "© 1982 Claude Fraysse / Alain Bergèse - Hänssler Verlag",
-  "page_pdf": 316
+  "page_pdf": 316,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15456,26 +15481,27 @@
     "type": "couplet",
     "lignes": [
      "Je t'instruirai et je te montrerai",
-     "la voie que tu dois suivre."
+     "La voie que tu dois suivre."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Je te conseillerai ;",
-     "j'aurai le regard sur toi."
+     "J'aurai le regard sur toi."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Je te conseillerai ;",
-     "j'aurai le regard sur toi."
+     "J'aurai le regard sur toi."
     ]
    }
   ],
   "copyright": "© Alain Stamp",
-  "page_pdf": 318
+  "page_pdf": 318,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15529,13 +15555,14 @@
     "lignes": [
      "Entrez dans ses parvis tout remplis d'allégresse.",
      "Célébrez votre Dieu, bénissez son grand nom.",
-     "Élevez votre voix, car l'éternel est bon,",
+     "Élevez votre voix, car l'Éternel est bon,",
      "Et sa fidélité nous gardera sans cesse."
     ]
    }
   ],
   "copyright": "© ARIAM Editions, Lausanne",
-  "page_pdf": 320
+  "page_pdf": 320,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15928,7 +15955,7 @@
     "numero": 5,
     "lignes": [
      "Merci, Seigneur, pour ta Parole,",
-     "Merci par elle tu m'instruis.",
+     "Merci, par elle tu m'instruis.",
      "Merci, car elle est ma boussole,",
      "Elle me conduit."
     ]
@@ -15955,7 +15982,8 @@
    }
   ],
   "copyright": "© Gustav Bosse Verlag",
-  "page_pdf": 330
+  "page_pdf": 330,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -15966,16 +15994,17 @@
     "type": "couplet",
     "lignes": [
      "Dieu est pour nous refuge et force,",
-     "secours dans l’angoisse toujours offert.",
+     "Secours dans l’angoisse toujours offert.",
      "C’est pourquoi la terre peut trembler,",
-     "les montagnes peuvent chanceler,",
-     "les montagnes mêmes chanceler au cœur des mers,",
-     "nous ne craignons rien."
+     "Les montagnes peuvent chanceler,",
+     "Les montagnes mêmes chanceler au cœur des mers,",
+     "Nous ne craignons rien."
     ]
    }
   ],
   "copyright": "© Avec permission, tous droits réservés",
-  "page_pdf": 331
+  "page_pdf": 331,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -16126,7 +16155,7 @@
  {
   "recueil": "Reflets",
   "numero": 62,
-  "titre": "Oh ! Prends mon âme",
+  "titre": "Oh ! prends mon âme",
   "sections": [
    {
     "type": "couplet",
@@ -16143,6 +16172,19 @@
     ]
    },
    {
+    "type": "refrain",
+    "lignes": [
+     "Source de vie,",
+     "De paix, d'amour,",
+     "Vers toi je crie,",
+     "La nuit, le jour.",
+     "Entends ma plainte,",
+     "Sois mon soutien,",
+     "Calme ma crainte,",
+     "Toi mon seul bien !"
+    ]
+   },
+   {
     "type": "couplet",
     "numero": 2,
     "lignes": [
@@ -16153,7 +16195,7 @@
      "Quand la nuit voile",
      "Tout à mes yeux,",
      "Sois mon étoile,",
-     "Brille des cieux"
+     "Brille des cieux."
     ]
    },
    {
@@ -16169,22 +16211,10 @@
      "Levons nos têtes,",
      "Il va venir !"
     ]
-   },
-   {
-    "type": "refrain",
-    "lignes": [
-     "Source de vie,",
-     "De paix, d'amour,",
-     "Vers toi je crie,",
-     "La nuit, le jour.",
-     "Entends ma plainte,",
-     "Sois mon soutien,",
-     "Calme ma crainte,",
-     "Toi mon seul bien !"
-    ]
    }
   ],
-  "page_pdf": 336
+  "page_pdf": 336,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (refrain après le couplet 1). Titre d'après le PDF reflets4.com 2026 (ancien titre : « Oh ! Prends mon âme »)."
  },
  {
   "recueil": "Reflets",
@@ -16298,14 +16328,15 @@
      "c’est dire à Dieu tout notre amour,",
      "Prier,",
      "c’est écouter,",
-     "c’est contempler,",
-     "c’est adorer,",
-     "Vivant de son Esprit, toujours."
+     "C’est contempler,",
+     "C’est adorer,",
+     "Vivant de son Esprit toujours."
     ]
    }
   ],
   "copyright": "© 1982 The Salvation Army Canada & Bermuda",
-  "page_pdf": 341
+  "page_pdf": 341,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026. Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -16538,9 +16569,9 @@
     "type": "refrain",
     "lignes": [
      "Merci, notre Père",
-     "d’avoir donné Jésus ton Fils",
+     "D’avoir donné Jésus ton Fils",
      "Et d’envoyer ta lumière",
-     "par le Saint Esprit."
+     "Par le Saint Esprit."
     ]
    },
    {
@@ -16565,7 +16596,8 @@
    }
   ],
   "copyright": "© 1982 Birdwing Music / EMI Christian Music Publish / Small Stone Media / LTC © Traduction 1986 JEM / LTC",
-  "page_pdf": 347
+  "page_pdf": 347,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -16617,13 +16649,14 @@
      "C’est lui qui nous a créés.",
      "Nous sommes à lui, nous sommes à lui.",
      "Nous sommes son peuple,",
-     "le troupeau dont il est le berger, le berger.",
+     "Le troupeau dont il est le berger, le berger.",
      "Nous sommes à lui."
     ]
    }
   ],
   "copyright": "© 1981 Linda Panci-McGowen / LTC",
-  "page_pdf": 349
+  "page_pdf": 349,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -16666,7 +16699,7 @@
     "numero": 4,
     "lignes": [
      "Là où s’attarde le doute, que nous apportions la foi.",
-     "Là où s’installe la crainte, que nous fassions briller l’espoir"
+     "Là où s’installe la crainte, que nous fassions briller l’espoir."
     ]
    },
    {
@@ -16687,12 +16720,13 @@
    }
   ],
   "copyright": "© Autorisation SECLI n° 2015013",
-  "page_pdf": 350
+  "page_pdf": 350,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
   "numero": 77,
-  "titre": "Seigneur si je chante",
+  "titre": "Seigneur, si je chante",
   "sections": [
    {
     "type": "couplet",
@@ -16731,12 +16765,13 @@
    }
   ],
   "copyright": "© La Maison de la Bible",
-  "page_pdf": 351
+  "page_pdf": 351,
+  "note": "Titre d'après le PDF reflets4.com 2026 (ancien titre : « Seigneur si je chante »)."
  },
  {
   "recueil": "Reflets",
   "numero": 78,
-  "titre": "Seigneur tu te laissas lier",
+  "titre": "Seigneur, tu te laissas lier",
   "sections": [
    {
     "type": "couplet",
@@ -16791,7 +16826,7 @@
   ],
   "copyright": "© 1961 New Spring Publishing / Small Stone Media / LTC",
   "page_pdf": 352,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Titre d'après le PDF reflets4.com 2026 (ancien titre : « Seigneur tu te laissas lier »)."
  },
  {
   "recueil": "Reflets",
@@ -16953,8 +16988,8 @@
     "type": "refrain",
     "lignes": [
      "Toi, lève-toi )",
-     "et va au nom du Christ ) (x 2)",
-     "porter l'amour de Dieu au monde. )"
+     "Et va au nom du Christ ) (x 2)",
+     "Porter l'amour de Dieu au monde. )"
     ]
    },
    {
@@ -16962,9 +16997,9 @@
     "numero": 1,
     "lignes": [
      "Comment les hommes croiront-ils",
-     "ce qu'ils n'ont pas connu,",
-     "comment les nations de la terre",
-     "serviront-elles Jésus ?"
+     "Ce qu'ils n'ont pas connu,",
+     "Comment les nations de la terre",
+     "Serviront-elles Jésus ?"
     ]
    },
    {
@@ -16972,14 +17007,15 @@
     "numero": 2,
     "lignes": [
      "Comment les pauvres, les démunis",
-     "seront-ils rassasiés,",
-     "les prisonniers, les réfugiés",
-     "seront-ils consolés ?"
+     "Seront-ils rassasiés,",
+     "Les prisonniers, les réfugiés",
+     "Seront-ils consolés ?"
     ]
    }
   ],
   "copyright": "© 1984 Rolf Schneider / LTC",
-  "page_pdf": 357
+  "page_pdf": 357,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -17090,7 +17126,7 @@
     "type": "refrain",
     "lignes": [
      "Tournez les yeux vers le Seigneur",
-     "et rayonnez de joie,",
+     "Et rayonnez de joie,",
      "Chantez son nom de tout votre cœur,",
      "Il est votre Sauveur,",
      "C'est lui votre Seigneur."
@@ -17128,7 +17164,8 @@
    }
   ],
   "copyright": "© Chantal Guerret-Fourneau",
-  "page_pdf": 361
+  "page_pdf": 361,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -17169,7 +17206,7 @@
  {
   "recueil": "Reflets",
   "numero": 89,
-  "titre": "Tu es le créateur",
+  "titre": "Tu es le Créateur",
   "sections": [
    {
     "type": "couplet",
@@ -17201,7 +17238,8 @@
    }
   ],
   "copyright": "© 1984 Gérard Bryon / LTC",
-  "page_pdf": 363
+  "page_pdf": 363,
+  "note": "Titre d'après le PDF reflets4.com 2026 (ancien titre : « Tu es le créateur »)."
  },
  {
   "recueil": "Reflets",
@@ -17242,17 +17280,18 @@
     "type": "couplet",
     "lignes": [
      "Une chose, une chose,",
-     "une chose que je désire ardemment :",
-     "je voudrais habiter dans la maison du Seigneur",
-     "tous les jours de ma vie,",
-     "admirer sa beauté,",
-     "apprendre à le connaître",
-     "tel qu’il est vraiment !"
+     "Une chose que je désire ardemment :",
+     "Je voudrais habiter dans la maison du Seigneur",
+     "Tous les jours de ma vie,",
+     "Admirer sa beauté,",
+     "Apprendre à le connaître",
+     "Tel qu’il est vraiment !"
     ]
    }
   ],
   "copyright": "© 1994 David Durham / LTC",
-  "page_pdf": 365
+  "page_pdf": 365,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -17318,7 +17357,7 @@
     "type": "couplet",
     "numero": 2,
     "lignes": [
-     "L'Esprit saint et l'épouse fidèle disent : \"Viens !“",
+     "L'Esprit saint et l'épouse fidèle disent : \"Viens !»",
      "C'est leur cœur qui appelle.",
      "Viens, ô Jésus, toi l'époux bien-aimé.",
      "Tous tes élus ne cessent de chanter :"
@@ -17336,7 +17375,8 @@
    }
   ],
   "copyright": "© 1993 Elisabeth Bourbouze / LTC",
-  "page_pdf": 367
+  "page_pdf": 367,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -17399,7 +17439,7 @@
     "numero": 1,
     "lignes": [
      "Baptisez-les au nom du Père,",
-     "et du Fils et du Saint Esprit.",
+     "Et du Fils et du Saint Esprit.",
      "Apprenez-leur la Bonne Nouvelle de Jésus-Christ."
     ]
    },
@@ -17409,13 +17449,13 @@
     "lignes": [
      "Tout pouvoir m'a été donné dans le ciel et sur la terre.",
      "Jusqu'à la fin, tous les jours du monde,",
-     "je suis avec vous."
+     "Je suis avec vous."
     ]
    }
   ],
   "copyright": "© Roger Trunk",
   "page_pdf": 370,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -17684,9 +17724,9 @@
     "type": "couplet",
     "lignes": [
      "Si tu crois cela, tu ne périras pas,",
-     "mais tu auras la vie éternelle.",
+     "Mais tu auras la vie éternelle.",
      "Oui, si tu crois cela, tu ne périras pas,",
-     "mais tu auras la vie éternelle !"
+     "Mais tu auras la vie éternelle !"
     ]
    },
    {
@@ -17701,7 +17741,7 @@
   ],
   "copyright": "© La Maison de la Bible",
   "page_pdf": 378,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Dieu a tant aimé le monde »)."
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Dieu a tant aimé le monde »). Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -17761,9 +17801,9 @@
     "type": "refrain",
     "lignes": [
      "Alors entends mon cœur, mon esprit qui te loue,",
-     "entends le chant d'amour d'un enfant racheté.",
+     "Entends le chant d'amour d'un enfant racheté.",
      "Je prendrai mes faibles mots pour te dire quel Dieu merveilleux tu es,",
-     "mais je ne pourrai pas te dire combien je t'aime ; alors entends mon cœur."
+     "Mais je ne pourrai pas te dire combien je t'aime ; alors entends mon cœur."
     ]
    },
    {
@@ -17771,7 +17811,7 @@
     "numero": 2,
     "lignes": [
      "Si tout comme la pluie les mots pouvaient couler",
-     "et si j'avais l'éternité, je ne pourrais pas l'exprimer,",
+     "Et si j'avais l'éternité, je ne pourrais pas l'exprimer,",
      "Mais dans les battements de mon cœur tu m'entendras toujours :",
      "\"Merci pour la vie, pour la vérité et pour le chemin\"."
     ]
@@ -17796,14 +17836,15 @@
     "type": "refrain",
     "lignes": [
      "Alors entends nos cœurs, nos esprits qui te louent,",
-     "entends le chant d'amour de tous tes rachetés.",
+     "Entends le chant d'amour de tous tes rachetés.",
      "Nous prendrons nos faibles mots pour te dire quel Dieu merveilleux tu es,",
-     "non nous ne pourrons pas te dire tout notre amour ; alors entends nos cœurs."
+     "Non nous ne pourrons pas te dire tout notre amour ; alors entends nos cœurs."
     ]
    }
   ],
   "copyright": "© 1997 Mercy Publishing / Copycare / LTC © Traduction 1998 JEM / LTC",
-  "page_pdf": 380
+  "page_pdf": 380,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18165,18 +18206,19 @@
     "type": "couplet",
     "lignes": [
      "Je suis né pour te louer,",
-     "je suis né pour glorifier ton nom",
+     "Je suis né pour glorifier ton nom",
      "En toutes circonstances,",
-     "apprendre à te dire merci.",
+     "Apprendre à te dire merci.",
      "Je suis né pour t'aimer,",
-     "je suis né pour t'adorer, mon Dieu,",
+     "Je suis né pour t'adorer, mon Dieu,",
      "Obéir à ta voix,",
-     "je suis fais pour toi."
+     "Je suis fais pour toi."
     ]
    }
   ],
   "copyright": "© 1986 Integrity's Hosanna Music / Small Stone Media / LTC © Traduction 1990 Chris Christensen / LTC",
-  "page_pdf": 390
+  "page_pdf": 390,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18194,11 +18236,11 @@
     "type": "couplet",
     "lignes": [
      "Il est grand et merveilleux,",
-     "il est puissant le Roi des cieux,",
-     "lui le Créateur de toute la terre,",
+     "Il est puissant le Roi des cieux,",
+     "Lui le Créateur de toute la terre,",
      "Fils de Dieu, Prince de paix,",
      "Éternel Seigneur de tout l'univers,",
-     "le Roi des rois qui règne pour toujours.",
+     "Le Roi des rois qui règne pour toujours.",
      "C'est pourquoi je veux chanter",
      "à mon Sauveur dès maintenant."
     ]
@@ -18206,7 +18248,7 @@
   ],
   "copyright": "© Musyfée",
   "page_pdf": 391,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18224,7 +18266,7 @@
     "type": "couplet",
     "lignes": [
      "Je reconnais ta majesté,",
-     "je reconnais ta royauté,",
+     "Je reconnais ta royauté,",
      "El-Shaddaï, Dieu puissant."
     ]
    },
@@ -18237,7 +18279,8 @@
    }
   ],
   "copyright": "© Mady Ramos / LTC",
-  "page_pdf": 392
+  "page_pdf": 392,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18248,14 +18291,15 @@
     "type": "couplet",
     "lignes": [
      "Jésus le Christ, lumière intérieure,",
-     "ne laisse pas mes ténèbres me parler.",
+     "Ne laisse pas mes ténèbres me parler.",
      "Jésus le Christ, lumière intérieure,",
-     "donne-moi d'accueillir ton amour."
+     "Donne-moi d'accueillir ton amour."
     ]
    }
   ],
   "copyright": "© Ateliers et Presses de Taizé, 71250 Taizé, France",
-  "page_pdf": 393
+  "page_pdf": 393,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18308,8 +18352,7 @@
      "Paroles magnifiques,",
      "Profonde vérité !",
      "Sur terre et dans les lieux très hauts ) (x 2)",
-     "Jésus Christ est Seigneur.",
-     ")"
+     "Jésus Christ est Seigneur. )"
     ]
    },
    {
@@ -18343,13 +18386,14 @@
      "Soit célébré son Nom.",
      "Chantons ce thème merveilleux",
      "Qui jaillit en nos cœurs,",
-     "Ce chant sublime et glorieux : ) (x 2)",
-     "Jésus Christ est Seigneur ! )"
+     "Ce chant sublime et glorieux :",
+     "Jésus Christ est Seigneur !"
     ]
    }
   ],
   "copyright": "© Avec permission, tous droits réservés",
-  "page_pdf": 395
+  "page_pdf": 395,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (pas de « x 2 » à la fin du couplet 4)."
  },
  {
   "recueil": "Reflets",
@@ -18444,17 +18488,18 @@
     "lignes": [
      "Jour de joie, jour de victoire,",
      "Il étend sa main d'en-haut,",
-     "me retire des grandes eaux.",
+     "Me retire des grandes eaux.",
      "Il me saisit et me délivre.",
      "L’Éternel est mon appui",
-     "devant tous mes ennemis.",
+     "Devant tous mes ennemis.",
      "Dieu se lève avec éclat",
-     "et il marche devant moi."
+     "Et il marche devant moi."
     ]
    }
   ],
   "copyright": "© Mady Ramos / LTC",
-  "page_pdf": 398
+  "page_pdf": 398,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18559,18 +18604,18 @@
     "type": "couplet",
     "lignes": [
      "Majesté, à lui la majesté,",
-     "à Jésus soient louange, honneur et gloire.",
+     "À Jésus soient louange, honneur et gloire.",
      "Majesté, suprême autorité,",
-     "du haut des cieux,",
-     "son règne vient",
-     "pour tous les siens."
+     "Du haut des cieux,",
+     "Son règne vient",
+     "Pour tous les siens."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Exaltons et célébrons le nom de Jésus,",
-     "glorifions et proclamons",
+     "Glorifions et proclamons",
      "Jésus-Christ, le Roi."
     ]
    },
@@ -18578,14 +18623,15 @@
     "type": "couplet",
     "lignes": [
      "Majesté, à lui la majesté,",
-     "dans notre cœur,",
+     "Dans notre cœur,",
      "Christ le Sauveur",
-     "règne en Seigneur."
+     "Règne en Seigneur."
     ]
    }
   ],
   "copyright": "© 1981 New Spring Publishing / Small Stone Media / LTC © Traduction 1986 JEM / LTC",
-  "page_pdf": 401
+  "page_pdf": 401,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18679,34 +18725,35 @@
     "type": "couplet",
     "lignes": [
      "Mon seul abri, c'est toi,",
-     "toujours mon cœur te chantera,",
-     "car tu me délivres et chaque fois que j'ai peur,",
-     "je m'appuie sur toi, je m'appuie sur toi,",
-     "et dans ma faiblesse, le Seigneur me rend fort."
+     "Toujours mon cœur te chantera,",
+     "Car tu me délivres et chaque fois que j'ai peur,",
+     "Je m'appuie sur toi, je m'appuie sur toi,",
+     "Et dans ma faiblesse, le Seigneur me rend fort."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Mon seul abri, c'est toi,",
-     "toujours mon cœur te chantera,",
-     "car tu me délivres et chaque fois que j'ai peur,",
-     "je m'appuie sur toi, je m'appuie sur toi,",
-     "et dans ma faiblesse, le Seigneur me rend fort."
+     "Toujours mon cœur te chantera,",
+     "Car tu me délivres et chaque fois que j'ai peur,",
+     "Je m'appuie sur toi, je m'appuie sur toi,",
+     "Et dans ma faiblesse, le Seigneur me rend fort."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Mon seul abri, c'est toi,",
-     "toujours mon cœur te chantera,",
-     "car tu me délivres et chaque fois que j'ai peur,",
-     "je m'appuie sur toi."
+     "Toujours mon cœur te chantera,",
+     "Car tu me délivres et chaque fois que j'ai peur,",
+     "Je m'appuie sur toi."
     ]
    }
   ],
   "copyright": "© 1981 Maranatha ! Praise / Small Stone Media / LTC © Traduction 1986 JEM / LTC",
-  "page_pdf": 404
+  "page_pdf": 404,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18835,11 +18882,11 @@
     "numero": 1,
     "lignes": [
      "Ô Jésus, tendre Maître,",
-     "Tu dis : “Venez à moi,",
+     "Tu dis : «Venez à moi,",
      "Apprenez à connaître,",
      "À écouter ma voix.",
      "Car mon joug est facile",
-     "Et mon fardeau léger.”",
+     "Et mon fardeau léger.»",
      "Oh ! quel repos tranquille",
      "Près de toi, bon berger."
     ]
@@ -18861,7 +18908,7 @@
   ],
   "copyright": "© EBLC",
   "page_pdf": 409,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -18915,13 +18962,26 @@
     "numero": 1,
     "lignes": [
      "Pardon, Seigneur, pardon",
-     "pour notre orgueil, nos résistances ;",
+     "Pour notre orgueil, nos résistances ;",
      "Viens enlever nos suffisances",
-     "et chasser notre arrogance.",
+     "Et chasser notre arrogance.",
      "Pardon, Seigneur, pardon",
-     "pour toutes nos pensées impures ;",
+     "Pour toutes nos pensées impures ;",
      "Viens changer nos cœurs si durs,",
-     "nos raisonnements obscurs."
+     "Nos raisonnements obscurs."
+    ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
+     "Ô relève-nous,",
+     "Nous sommes tombés",
+     "si bas.",
+     "Ô relève-nous",
+     "Par ta grâce et ton pardon,",
+     "Aie pitié de nous,",
+     "Nous nous humilions",
+     "devant toi."
     ]
    },
    {
@@ -18929,19 +18989,19 @@
     "numero": 2,
     "lignes": [
      "Pardon, Seigneur, pardon",
-     "pour tant de paroles mauvaises ;",
+     "Pour tant de paroles mauvaises ;",
      "Viens adoucir nos mots, nos lèvres,",
-     "et que nos querelles s'apaisent.",
+     "Et que nos querelles s'apaisent.",
      "Pardon, Seigneur, pardon",
-     "de toujours garder rancune ;",
+     "De toujours garder rancune ;",
      "Viens changer notre amertume,",
-     "transformer notre attitude."
+     "Transformer notre attitude."
     ]
    }
   ],
   "copyright": "© 1999 Sylvain Freymond / LTC",
   "page_pdf": 411,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Mis à jour d'après le PDF reflets4.com 2026 (refrain ajouté). Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -19132,8 +19192,8 @@
    {
     "type": "refrain",
     "lignes": [
-     "Qu’as-tu fait pour qu’ils t’aient cloué sur la croix,",
-     "Qu’as-tu fait pour qu’ils veuillent te tuer ?"
+     "Qu’as-tu fait pour qu’ils t’aient cloué sur la croix, )",
+     "Qu’as-tu fait pour qu’ils veuillent te tuer ? ) x2"
     ]
    },
    {
@@ -19141,8 +19201,8 @@
     "numero": 1,
     "lignes": [
      "Je me souviens, partout tu faisais du bien",
-     "tu guérissais les malades et multipliais les pains,",
-     "tu donnais tout ton amour.",
+     "Tu guérissais les malades et multipliais les pains,",
+     "Tu donnais tout ton amour.",
      "Non, non, ce n’est pas pour ça ! Mais alors, Qu’as-tu fait…"
     ]
    },
@@ -19151,8 +19211,8 @@
     "numero": 2,
     "lignes": [
      "Je me souviens de ces enfants dans tes bras,",
-     "les grandes personnes n’en voulaient pas mais toi tu leur dis :",
-     "“Laissez-les venir à moi !”",
+     "Les grandes personnes n’en voulaient pas mais toi tu leur dis :",
+     "« Laissez-les venir à moi ! »",
      "Non, non, ce n’est pas pour ça ! Mais alors, Qu’as-tu fait…"
     ]
    },
@@ -19161,8 +19221,8 @@
     "numero": 3,
     "lignes": [
      "Je me souviens, un jour tu t’étais fâché,",
-     "tu as renversé les tables des vendeurs dans le temple,",
-     "car c’étaient tous des voleurs !",
+     "Tu as renversé les tables des vendeurs dans le temple,",
+     "Car c’étaient tous des voleurs !",
      "Non, non, ce n’est pas pour ça ! Mais alors, Qu’as-tu fait…"
     ]
    },
@@ -19171,8 +19231,8 @@
     "numero": 4,
     "lignes": [
      "Je me souviens, tous ces gens autour de toi",
-     "te posaient plein de questions pour voir si tu te trompais,",
-     "mais toi toujours tu savais.",
+     "Te posaient plein de questions pour voir si tu te trompais,",
+     "Mais toi toujours tu savais.",
      "Non, non, ce n’est pas pour ça ! Mais alors, Qu’as-tu fait…"
     ]
    },
@@ -19181,21 +19241,22 @@
     "numero": 5,
     "lignes": [
      "Je me souviens, tu l’as bien dit si souvent,",
-     "tu voulais donner ta vie pour faire de moi ton enfant,",
-     "un enfant du Dieu d’amour,",
+     "Tu voulais donner ta vie pour faire de moi ton enfant,",
+     "Un enfant du Dieu d’amour,",
      "Seigneur, c’était donc pour ça ! Alors tu"
     ]
    },
    {
     "type": "refrain",
     "lignes": [
-     "n’as rien fait pour qu’il t’aient cloué sur la croix",
-     "tu n’as rien fait pour qu’il veuillent te tuer !"
+     "N’as rien fait pour qu’il t’aient cloué sur la croix )",
+     "tu n’as rien fait pour qu’il veuillent te tuer ! ) x2"
     ]
    }
   ],
   "copyright": "© Musyfée",
-  "page_pdf": 416
+  "page_pdf": 416,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (x 2, guillemets). Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -19287,9 +19348,9 @@
     "type": "couplet",
     "lignes": [
      "Seigneur, ce dont j'ai besoin,",
-     "c'est d'un cœur brisé.",
+     "C'est d'un cœur brisé.",
      "Seigneur, ce dont j'ai besoin,",
-     "c'est d'un cœur brisé et contrit."
+     "C'est d'un cœur brisé et contrit."
     ]
    },
    {
@@ -19297,7 +19358,7 @@
     "lignes": [
      "Donne-moi un cœur tout simple qui ne soit pas divisé,",
      "Qui ne s'enfle pas de connaissance,",
-     "mais s'attache à ta présence."
+     "Mais s'attache à ta présence."
     ]
    },
    {
@@ -19305,12 +19366,13 @@
     "lignes": [
      "Donne-moi un cœur tout simple qui ne soit pas divisé,",
      "Qui ne s'enfle pas d'orgueil,",
-     "mais qui vis simplement pour toi."
+     "Mais qui vis simplement pour toi."
     ]
    }
   ],
   "copyright": "© Corinne Lafitte / LTC",
-  "page_pdf": 419
+  "page_pdf": 419,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -19505,33 +19567,34 @@
     "type": "couplet",
     "lignes": [
      "Ta fidélité, Seigneur, dure chaque jour ;",
-     "tu prends soin de tes enfants, les comblant d'amour."
+     "Tu prends soin de tes enfants, les comblant d'amour."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Je veux t'obéir, Seigneur, te donner ma vie,",
-     "accomplir ta volonté, te suivre et t'aimer."
+     "Accomplir ta volonté, te suivre et t'aimer."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Je te remercie, Jésus, pour ta vie en moi ;",
-     "que mes jours te glorifient et parlent de toi."
+     "Que mes jours te glorifient et parlent de toi."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Un jour, tu viendras, Seigneur, pour nous rassembler ;",
-     "nous pourrons te contempler, t'adorer sans fin."
+     "Nous pourrons te contempler, t'adorer sans fin."
     ]
    }
   ],
   "copyright": "© 1993 François Nadler / Jeunesse en Mission / LTC",
-  "page_pdf": 424
+  "page_pdf": 424,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -19765,8 +19828,8 @@
     "type": "refrain",
     "lignes": [
      "Dieu tout-puissant, Roi serviteur,",
-     "tu nous appelles tous à te suivre",
-     "et à t'offrir nos corps en sacrifice.",
+     "Tu nous appelles tous à te suivre",
+     "Et à t'offrir nos corps en sacrifice.",
      "À toi l'honneur, Roi serviteur."
     ]
    },
@@ -19796,7 +19859,8 @@
    }
   ],
   "copyright": "© 1983 Kingswaysongs / Thankyou / LTC © Traduction 1989 LTC",
-  "page_pdf": 430
+  "page_pdf": 430,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -19901,7 +19965,7 @@
     "numero": 1,
     "lignes": [
      "Dieu quel amour pour moi, quelle patience.",
-     "Tu as conduit vers toi, mon ignorance.",
+     "Tu as conduit vers toi mon ignorance.",
      "Comment pouvais-je alors saisir",
      "Ce que ton cœur voulait m'offrir ?"
     ]
@@ -19928,7 +19992,8 @@
    }
   ],
   "copyright": "© 1992 Galestorm Music / David Durham / LTC © Traduction 1993 Thierry Ostrini / LTC",
-  "page_pdf": 433
+  "page_pdf": 433,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -19965,23 +20030,24 @@
     "type": "couplet",
     "lignes": [
      "Vers toi, Seigneur,",
-     "j'élève ma voix",
-     "pour t'adorer, mon Sauveur,",
-     "mon Roi."
+     "J'élève ma voix",
+     "Pour t'adorer, mon Sauveur,",
+     "Mon Roi."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Reçois, Seigneur,",
-     "comme un doux parfum,",
-     "l'amour et le chant",
-     "de nos cœurs reconnaissants."
+     "Comme un doux parfum,",
+     "L'amour et le chant",
+     "De nos cœurs reconnaissants."
     ]
    }
   ],
   "copyright": "© 1978 House of Mercy / The Corinthian Group / Music Services / Small Stone Media / LTC © Traduction 1986 JEM / LTC",
-  "page_pdf": 435
+  "page_pdf": 435,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -20154,11 +20220,20 @@
      "Trouverons-nous des excuses",
      "À lui présenter ?"
     ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
+     "Aimons-nous les uns les autres",
+     "Comme Dieu nous a aimés.",
+     "Aimons-nous les uns les autres",
+     "D'un amour vrai. (x 2)"
+    ]
    }
   ],
   "copyright": "© 1980 APV/Danie Hurtrel",
   "page_pdf": 439,
-  "note": "Mention de droits corrigée d'après le PDF reflets4.com 2026 (était « tex© 1980 APV/Danie Hurtrelte »)."
+  "note": "Mention de droits corrigée d'après le PDF reflets4.com 2026 (était « tex© 1980 APV/Danie Hurtrelte »). Mis à jour d'après le PDF reflets4.com 2026 (refrain repris à la fin, x 2)."
  },
  {
   "recueil": "Reflets",
@@ -20232,7 +20307,7 @@
      "Through many dangers, toils and snares",
      "I have already come;",
      "'Tis grace that brought me safe thus far",
-     "and grace will lead me home."
+     "And grace will lead me home."
     ]
    },
    {
@@ -20247,7 +20322,7 @@
    }
   ],
   "page_pdf": 440,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -20282,31 +20357,31 @@
     "type": "couplet",
     "lignes": [
      "Au-dessus des puissances,",
-     "au-dessus des rois,",
-     "au-dessus de la nature et de la création,",
-     "au-dessus de tous les plans des hommes sages,",
-     "bien avant le monde tu existais.",
+     "Au-dessus des rois,",
+     "Au-dessus de la nature et de la création,",
+     "Au-dessus de tous les plans des hommes sages,",
+     "Bien avant le monde tu existais.",
      "Au-dessus des royaumes,",
-     "au-dessus des trônes,",
-     "au-dessus des merveilles que ce monde a connues,",
-     "par-dessus tous les trésors de la terre,",
-     "rien ne peut mesurer ta valeur."
+     "Au-dessus des trônes,",
+     "Au-dessus des merveilles que ce monde a connues,",
+     "Par-dessus tous les trésors de la terre,",
+     "Rien ne peut mesurer ta valeur."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
      "Crucifié, seul, abandonné,",
-     "tu as souffert, méprisé, rejeté,",
-     "tel une rose foulée sous nos pieds,",
-     "tu m'as sauvé, tu m'as aimé",
-     "par-dessus tout."
+     "Tu as souffert, méprisé, rejeté,",
+     "Tel une rose foulée sous nos pieds,",
+     "Tu m'as sauvé, tu m'as aimé",
+     "Par-dessus tout."
     ]
    }
   ],
   "copyright": "© 1999 Integrity's Hosanna Music / Small Stone Media / LTC © Traduction 2003 LTC",
   "page_pdf": 442,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -20316,7 +20391,7 @@
    {
     "type": "couplet",
     "lignes": [
-     "Mon cœur débordera de joie en l’Eternel, ) (x 2)",
+     "Mon cœur débordera de joie en l’Éternel, ) (x 2)",
      "en lui mon âme se réjouira ! )",
      "Car il m'a revêtu",
      "des vêtements du salut,",
@@ -20327,17 +20402,19 @@
      "et par ce seul sacrifice,",
      "je suis pleinement accepté",
      "dans le lieu de sa sainteté.",
-     "Mon cœur débordera de joie en l’Eternel,",
+     "Mon cœur débordera de joie en l’Éternel,",
      "en lui mon âme se réjouira ! (x 2)"
     ]
    }
   ],
-  "page_pdf": 443
+  "page_pdf": 443,
+  "note": "Majuscules mises à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
   "numero": 170,
   "titre": "Bénédiction",
+  "sous_titre": "(2 Corinthiens 13 v. 13)",
   "sections": [
    {
     "type": "couplet",
@@ -20352,7 +20429,7 @@
    }
   ],
   "page_pdf": 444,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Bénédiction (2 Corinthiens 13. 13) »)."
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Bénédiction (2 Corinthiens 13. 13) »). Mis à jour d'après le PDF reflets4.com 2026 (sous-titre)."
  },
  {
   "recueil": "Reflets",
@@ -20363,38 +20440,68 @@
     "type": "couplet",
     "numero": 1,
     "lignes": [
-     "Béni soit ton nom là où tu donnes l'abondance",
-     "et déverses ta bienveillance ; béni soit ton nom.",
-     "Et béni soit ton nom quand ma vie traverse un désert,",
-     "quand je marche en terre inconnue ; béni soit ton nom."
-    ]
-   },
-   {
-    "type": "couplet",
-    "numero": 2,
-    "lignes": [
-     "Béni soit ton nom quand sur moi brille le soleil.",
-     "Quand la vie semble me sourire ; béni soit ton nom.",
-     "Et béni soit ton nom sur la route semée de souffrance.",
-     "S'il m'en coûte d'offrir ma louange ; béni soit ton nom."
+     "Béni soit ton nom",
+     "Là où tu donnes l'abondance",
+     "Et déverses ta bienveillance ;",
+     "Béni soit ton nom.",
+     "Et béni soit ton nom",
+     "Quand ma vie traverse un désert,",
+     "Quand je marche en terre inconnue ;",
+     "Béni soit ton nom."
     ]
    },
    {
     "type": "refrain",
     "lignes": [
      "Tes bienfaits font naître en moi des chants de louange.",
-     "Et, même au cœur de la nuit, Seigneur, je redirai :",
-     "“Béni soit le nom du Seigneur, béni soit ton nom.",
-     "Béni soit le nom du Seigneur, béni soit ton nom glorieux !”",
-     "Tu donnes et tu reprends, tu donnes et tu reprends.",
-     "Mon cœur choisit de dire : “Oh béni soit ton ”",
+     "Et, même au cœur de la nuit,",
+     "Seigneur, je redirai :",
+     "« Béni soit le nom du Seigneur,",
+     "Béni soit ton nom.",
+     "Béni soit le nom du Seigneur,",
+     "Béni soit ton nom glorieux ! »"
+    ]
+   },
+   {
+    "type": "couplet",
+    "numero": 2,
+    "lignes": [
+     "Béni soit ton nom",
+     "Quand sur moi brille le soleil.",
+     "Quand la vie semble me sourire ;",
+     "Béni soit ton nom.",
+     "Et béni soit ton nom",
+     "Sur la route semée de souffrance.",
+     "S'il m'en coûte d'offrir ma louange ;",
+     "Béni soit ton nom."
+    ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
+     "Tes bienfaits..."
+    ]
+   },
+   {
+    "type": "couplet",
+    "lignes": [
+     "Tu donnes et tu reprends, )",
+     "Tu donnes et tu reprends. )",
+     "Mon cœur choisit de dire : )",
+     "« Oh béni soit ton nom ! » ) x2"
+    ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
      "Béni soit le nom du Seigneur, béni soit ton nom.",
-     "Béni soit le nom du Seigneur, béni soit ton nom glorieux !”"
+     "Béni soit le nom du Seigneur, béni soit ton nom glorieux !»"
     ]
    }
   ],
   "copyright": "© 2002 Thankyou Music / Thankyou / LTC © Traduction 2004 LTC",
-  "page_pdf": 445
+  "page_pdf": 445,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (ordre, vers, « nom » qui manquait)."
  },
  {
   "recueil": "Reflets",
@@ -20409,9 +20516,9 @@
      "Que les femmes ont couru",
      "Revoir une fois encore",
      "Leur Seigneur si tôt perdu.",
-     "“Mais où donc est notre Maître ?",
-     "Il n'est plus au tombeau.”",
-     "“Jésus vit, il va paraître”,",
+     "«Mais où donc est notre Maître ?",
+     "Il n'est plus au tombeau.»",
+     "«Jésus vit, il va paraître»,",
      "A dit l'ange aussitôt."
     ]
    },
@@ -20423,10 +20530,10 @@
      "Elles courent annoncer",
      "La victoire souveraine",
      "Du Seigneur qu'ils ont pleuré.",
-     "“Jésus vit, il va paraître,",
+     "«Jésus vit, il va paraître,",
      "Il est ressuscité.",
      "Nous reverrons notre Maître,",
-     "Il est ressuscité.”"
+     "Il est ressuscité.»"
     ]
    },
    {
@@ -20437,17 +20544,17 @@
      "Au sépulcre abandonné ;",
      "C'est Jésus qu'on doit lui rendre,",
      "Rien ne peut la consoler.",
-     "“Dites-moi, où peut-il être ?",
-     "L'avez-vous emporté ?”",
-     "“Ô Marie, vois ton Maître,",
-     "Il est ressuscité.”"
+     "«Dites-moi, où peut-il être ?",
+     "L'avez-vous emporté ?»",
+     "«Ô Marie, vois ton Maître,",
+     "Il est ressuscité.»"
     ]
    },
    {
     "type": "couplet",
     "numero": 4,
     "lignes": [
-     "“Va, dit Jésus, vers mes frères,",
+     "«Va, dit Jésus, vers mes frères,",
      "Car je monte vers mon Dieu,",
      "Vers mon Père et votre Père,",
      "Vers mon Dieu et votre Dieu.»",
@@ -20473,7 +20580,8 @@
    }
   ],
   "copyright": "© EBLC",
-  "page_pdf": 446
+  "page_pdf": 446,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -20582,27 +20690,34 @@
    {
     "type": "couplet",
     "lignes": [
-     "C'est par la grâce que nous venons",
-     "nous présenter devant toi.",
-     "Non par nos forces ou nos efforts,",
-     "mais par le sang de l'Agneau.",
-     "Tu nous appelles auprès de toi :",
-     "Seigneur, nous voici.",
-     "Tu nous attires auprès de toi,",
-     "par ta grâce, nous voici,",
+     "C'est par la grâce que nous venons nous présenter devant toi.",
+     "Non par nos forces ou nos efforts, mais par le sang de l'Agneau.",
+     "Tu nous appelles auprès de toi : Seigneur, nous voici.",
+     "Tu nous attires auprès de toi, par ta grâce, nous voici,",
      "par grâce nous voici."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
-     "Si tu comptais tous nos péchés, qui vivrait ? ) (x 2)",
-     "Mais nous entrons purifiés par le sang de l'Agneau. )"
+     "Si tu comptais tous nos péchés, qui vivrait ? )",
+     "Mais nous entrons purifiés par le sang de l'Agneau. ) (x 2)"
+    ]
+   },
+   {
+    "type": "couplet",
+    "lignes": [
+     "C'est par la grâce que nous venons nous présenter devant toi.",
+     "Non par nos forces ou nos efforts, mais par le sang de l'Agneau.",
+     "Tu nous appelles auprès de toi : Seigneur, nous voici.",
+     "Tu nous attires auprès de toi, par ta grâce, nous voici,",
+     "par grâce nous voici. (x3)"
     ]
    }
   ],
   "copyright": "© 1990 Integrity's Hosanna Music / Small Stone Media / LTC © Traduction 1995 LTC",
-  "page_pdf": 449
+  "page_pdf": 449,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (vers, reprise finale x3)."
  },
  {
   "recueil": "Reflets",
@@ -20788,10 +20903,8 @@
      "Que Dieu se réjouit de te bénir !",
      "Que cette année de vie nouvelle",
      "Qui s'ouvre à toi soit claire et belle.",
-     "Que Dieu t'entoure de son amour",
-     "Tout au long du chemin des jours.",
-     "Que Dieu t'entoure de son amour",
-     "Tout au long du chemin des jours."
+     "Que Dieu t'entoure de son amour )",
+     "Tout au long du chemin des jours. ) x 2"
     ]
    },
    {
@@ -20801,16 +20914,14 @@
      "Que Dieu se réjouit de vous bénir !",
      "Que cette année de vie nouvelle",
      "Qui s'ouvre à vous soit claire et belle.",
-     "Que Dieu vous porte son amour",
-     "Tout au long du chemin des jours.",
-     "Que Dieu vous porte son amour",
-     "Tout au long du chemin des jours."
+     "Que Dieu vous porte son amour )",
+     "Tout au long du chemin des jours. ) x 2"
     ]
    }
   ],
   "copyright": "© Musyfée",
   "page_pdf": 454,
-  "note": "Version « vous » ajoutée d'après le PDF reflets4.com 2026 (reprise « x 2 » écrite en entier, comme la première version)."
+  "note": "Version « vous » ajoutée d'après le PDF reflets4.com 2026 (reprise « x 2 » écrite en entier, comme la première version). Mis à jour d'après le PDF reflets4.com 2026 (« x 2 » comme imprimé)."
  },
  {
   "recueil": "Reflets",
@@ -20849,8 +20960,8 @@
      "Le cœur brisé,",
      "elle entendit",
      "que tu l'appelais :",
-     "“Marie !” “Maître !”",
-     "“Marie !” “Maître !”"
+     "«Marie !» «Maître !»",
+     "«Marie !» «Maître !»"
     ]
    },
    {
@@ -20868,7 +20979,8 @@
    }
   ],
   "copyright": "© 1983 Kingswaysongs / Thankyou / LTC © Traduction 1986 JEM / LTC",
-  "page_pdf": 455
+  "page_pdf": 455,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -21161,9 +21273,9 @@
      "Le ciel d'azur, les éclairs, le tonnerre,",
      "Le clair matin ou les ombres du soir…",
      "De tout mon être alors s'élève un chant :",
-     "“Dieu tout-puissant, que tu es grand !“",
+     "«Dieu tout-puissant, que tu es grand !»",
      "De tout mon être alors s'élève un chant :",
-     "“Dieu tout-puissant, que tu es grand !“"
+     "«Dieu tout-puissant, que tu es grand !»"
     ]
    },
    {
@@ -21175,9 +21287,9 @@
      "Quand sur les monts, la source avec son onde",
      "Livre au zéphyr son chant doux et léger…",
      "Mon cœur heureux, s'écrie à chaque instant :",
-     "“Ô Dieu d'amour, que tu es grand !”",
+     "«Ô Dieu d'amour, que tu es grand !»",
      "Mon cœur heureux, s'écrie à chaque instant :",
-     "“Ô Dieu d'amour, que tu es grand !”"
+     "«Ô Dieu d'amour, que tu es grand !»"
     ]
    },
    {
@@ -21189,9 +21301,9 @@
      "Que son cher Fils voulut m'appeler frère,",
      "Et que je suis l'héritier du grand roi…",
      "Alors mon cœur redit, la nuit, le jour :",
-     "“Que tu es bon, ô Dieu d'amour !”",
+     "«Que tu es bon, ô Dieu d'amour !»",
      "Alors mon cœur redit, la nuit, le jour :",
-     "“Que tu es bon, ô Dieu d'amour !”"
+     "«Que tu es bon, ô Dieu d'amour !»"
     ]
    },
    {
@@ -21203,13 +21315,14 @@
      "Et que laissant les douleurs de la terre,",
      "Je pourrai voir les splendeurs de son ciel…",
      "Je redirai, dans son divin séjour :",
-     "“Rien n'est plus grand que ton amour !”",
+     "«Rien n'est plus grand que ton amour !»",
      "Je redirai, dans son divin séjour :",
-     "“Rien n'est plus grand que ton amour !”"
+     "«Rien n'est plus grand que ton amour !»"
     ]
    }
   ],
-  "page_pdf": 462
+  "page_pdf": 462,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -21255,11 +21368,12 @@
      "pour toutes les joies que tu nous donnes !",
      "Merci, Seigneur, car tu prends soin",
      "de chacun de nous chaque jour.",
-     "Ensemble nous te disons : “Merci !”"
+     "Ensemble nous te disons : «Merci !»"
     ]
    }
   ],
-  "page_pdf": 464
+  "page_pdf": 464,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -21445,18 +21559,19 @@
     "lignes": [
      "Dans l'espace immense",
      "Que nos voix s'élancent :",
-     "“Digne es-tu, Jésus, Seigneur,",
+     "«Digne es-tu, Jésus, Seigneur,",
      "De louange et d'honneur.",
      "Ô toi qui nous aimes,",
      "Ton amour suprême",
      "Est notre thème",
      "Pour l'éternité.",
-     "Amen !”"
+     "Amen !»"
     ]
    }
   ],
   "copyright": "© EBLC",
-  "page_pdf": 468
+  "page_pdf": 468,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -21622,13 +21737,14 @@
     "lignes": [
      "Puisque maintenant tu es vivant,",
      "puisque maintenant tu es puissant,",
-     "parce que tu me dis : “Ne crains pas !”,",
+     "parce que tu me dis : «Ne crains pas !»,",
      "j'ai confiance en toi, j'ai confiance en toi."
     ]
    }
   ],
   "copyright": "© Anne-France Bourbon, Laurence Gustave",
-  "page_pdf": 473
+  "page_pdf": 473,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -21854,12 +21970,15 @@
      "je vous donne ma paix.",
      "Je ne vous donne pas",
      "comme le monde donne.",
-     "car je vous donne ma paix."
+     "Que votre cœur ne se trouble pas,",
+     "ne s'alarme pas.",
+     "Car je vous donne ma paix."
     ]
    }
   ],
   "copyright": "© Anne-France Bourbon, Laurence Gustave",
-  "page_pdf": 479
+  "page_pdf": 479,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (reprise de « Que votre cœur… »)."
  },
  {
   "recueil": "Reflets",
@@ -21878,10 +21997,10 @@
    {
     "type": "couplet",
     "lignes": [
-     "Il a dit : “Venez, prenez et mangez,",
-     "Ceci est mon corps donné pour vous ”",
-     "Il a dit : “Venez, prenez et buvez,",
-     "Ceci est mon sang donné pour vous.”"
+     "Il a dit : «Venez, prenez et mangez,",
+     "Ceci est mon corps donné pour vous »",
+     "Il a dit : «Venez, prenez et buvez,",
+     "Ceci est mon sang donné pour vous.»"
     ]
    },
    {
@@ -21895,7 +22014,8 @@
    }
   ],
   "copyright": "© 2011 PowerLine / LTC",
-  "page_pdf": 480
+  "page_pdf": 480,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -22160,7 +22280,7 @@
      "Quand les cœurs s'ouvrent et que les mains se tendent,",
      "Quand nos âmes soupirent à t'entendre,",
      "assoiffées de toi,",
-     "Jésus, tu es là, Jésus, tu es là."
+     "Jésus, tu es là, Jésus, tu es là. (x 2)"
     ]
    },
    {
@@ -22174,7 +22294,8 @@
    }
   ],
   "copyright": "© Philippe Decourroux",
-  "page_pdf": 487
+  "page_pdf": 487,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (x 2)."
  },
  {
   "recueil": "Reflets",
@@ -22326,7 +22447,7 @@
      "Est vraiment notre consolateur.",
      "Et comme au Père, et comme au Fils,",
      "nous croyons en lui.",
-     "Pour ton Esprit, nous te disons : “Merci !”",
+     "Pour ton Esprit, nous te disons : «Merci !»",
      "C'est sa présence en nous qui nous fait",
      "reconnaître",
      "Que Jésus-Christ est vraiment le Seigneur !"
@@ -22377,7 +22498,7 @@
   ],
   "copyright": "© 1996, Denis et Isabelle Hey",
   "page_pdf": 491,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « L’Esprit que tu nous a donné »)."
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « L’Esprit que tu nous a donné »). Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -22464,7 +22585,7 @@
      "le Créateur courbe son front.",
      "Voile déchiré,",
      "morts ressuscités,",
-     "il crie : “C’est accompli.”"
+     "il crie : «C’est accompli.»"
     ]
    },
    {
@@ -22490,7 +22611,8 @@
    }
   ],
   "copyright": "© 2005 Kingswaysongs / Thankyou / LTC",
-  "page_pdf": 493
+  "page_pdf": 493,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -22578,7 +22700,7 @@
      "Et me voici pour louer,",
      "me voici à tes pieds,",
      "Me voici pour dire :",
-     "“Tu es mon Dieu”.",
+     "«Tu es mon Dieu».",
      "Car tout en toi est beauté,",
      "tout en toi est grandeur,",
      "Tout en toi est merveilleux",
@@ -22593,7 +22715,7 @@
      "élevé au-dessus de tout,",
      "Ta gloire resplendit dans le ciel.",
      "Tu es venu humblement sur cette terre,",
-     "Tu t’es donné par amour"
+     "Tu t’es donné par amour."
     ]
    },
    {
@@ -22620,7 +22742,8 @@
    }
   ],
   "copyright": "© 2000 Kingswaysongs / Thankyou / LTC © Traduction 2004 LTC",
-  "page_pdf": 495
+  "page_pdf": 495,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -23096,7 +23219,7 @@
     "numero": 1,
     "lignes": [
      "Si dans le chemin, mon pied est incertain,",
-     "Tu me dis : “Viens et suis-moi.”",
+     "Tu me dis : «Viens et suis-moi.»",
      "Rien à redouter tant que tu seras là.",
      "Jésus, j'ai besoin de toi."
     ]
@@ -23113,7 +23236,8 @@
    }
   ],
   "copyright": "© 1988 Meadowgreen Music / EMI Christian Music Publish / Small Stone Media / LTC © Traduction 1998 LTC",
-  "page_pdf": 507
+  "page_pdf": 507,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -23124,10 +23248,10 @@
     "type": "couplet",
     "numero": 1,
     "lignes": [
-     "Tu me tiens par la main et me dis : “N'aie pas peur,",
+     "Tu me tiens par la main et me dis : «N'aie pas peur,",
      "Mon amour est immense, entouré de douceur.",
      "Je voudrais que tu sois pour moi comme un enfant",
-     "Qui vient tout simplement. Je suis là, je t'attends.”"
+     "Qui vient tout simplement. Je suis là, je t'attends.»"
     ]
    },
    {
@@ -23153,7 +23277,8 @@
    }
   ],
   "copyright": "© Musyfée",
-  "page_pdf": 508
+  "page_pdf": 508,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -23384,13 +23509,14 @@
     "numero": 3,
     "lignes": [
      "Lorsque je crains pour le jour de demain,",
-     "Tu me dis : “Toujours je suis avec toi” ;",
+     "Tu me dis : «Toujours je suis avec toi» ;",
      "Lorsque mon corps soupire et se plaint,",
      "Je te remets ma vie par la foi."
     ]
    }
   ],
-  "page_pdf": 513
+  "page_pdf": 513,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -23969,26 +24095,34 @@
    {
     "type": "refrain",
     "lignes": [
-     "Je t’ai pris et établi",
-     "Comme sentinelle sur le pays.",
-     "Je t’ai pris et établi",
-     "Comme sentinelle sur le pays.",
+     "Je t’ai pris et établi ) (x 2)",
+     "Comme sentinelle sur le pays. )"
+    ]
+   },
+   {
+    "type": "couplet",
+    "lignes": [
      "La trompette sonne, peuple dérouté,",
-     "Il est encore temps de se lever.",
-     "Je t’ai pris et établi",
-     "Comme sentinelle sur le pays.",
-     "Je t’ai pris et établi",
-     "Comme sentinelle sur le pays."
+     "Il est encore temps de se lever."
+    ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
+     "Je t’ai pris et établi ) (x 2)",
+     "Comme sentinelle sur le pays. )"
     ]
    }
   ],
   "copyright": "© 1994 Rolf Schneider / LTC",
-  "page_pdf": 525
+  "page_pdf": 525,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (« x 2 » comme imprimé)."
  },
  {
   "recueil": "Reflets",
   "numero": 252,
   "titre": "Sérénité",
+  "sous_titre": "(Donne-moi, Seigneur)",
   "sections": [
    {
     "type": "couplet",
@@ -24034,7 +24168,7 @@
    }
   ],
   "page_pdf": 526,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Sérénité (Donne-moi, Seigneur) »)."
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Sérénité (Donne-moi, Seigneur) »). Sous-titre d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -24157,9 +24291,9 @@
      "Se répand sur les perdus",
      "Vient sauver pour toujours.",
      "Aux brebis sans berger tu viens dire :",
-     "“Abandonne tes peurs,",
+     "«Abandonne tes peurs,",
      "Viens boire au fleuve du pardon",
-     "Viens trouver le repos.“"
+     "Viens trouver le repos.»"
     ]
    },
    {
@@ -24200,6 +24334,12 @@
     ]
    },
    {
+    "type": "refrain",
+    "lignes": [
+     "Amour sans fin..."
+    ]
+   },
+   {
     "type": "couplet",
     "numero": 4,
     "lignes": [
@@ -24212,10 +24352,17 @@
      "De désespoir et de faim",
      "Par l’amour de Jésus."
     ]
+   },
+   {
+    "type": "refrain",
+    "lignes": [
+     "Amour sans fin..."
+    ]
    }
   ],
   "copyright": "© 2013 Thankyou Music / Thankyou / LTC",
-  "page_pdf": 529
+  "page_pdf": 529,
+  "note": "Mis à jour d'après le PDF reflets4.com 2026 (rappels du refrain). Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -24513,6 +24660,7 @@
   "recueil": "Reflets",
   "numero": 262,
   "titre": "Un pas de plus",
+  "sous_titre": "(Tu as réalisé)",
   "sections": [
    {
     "type": "refrain",
@@ -24546,7 +24694,7 @@
   ],
   "copyright": "© Musyfée",
   "page_pdf": 536,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Un pas de plus (Tu as réalisé) »)."
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Un pas de plus (Tu as réalisé) »). Sous-titre d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -24757,12 +24905,12 @@
      "Oh ! quels élans d'allégresse,",
      "Quand tes yeux baissés sur moi,",
      "Me diront avec tendresse :",
-     "“Je mourus aussi pour toi !”"
+     "«Je mourus aussi pour toi !»"
     ]
    }
   ],
   "page_pdf": 541,
-  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable."
+  "note": "Paroles corrigées le 6 décembre 2026 d'après le PDF reflets4.com 2026, à la demande du responsable. Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",
@@ -24788,7 +24936,7 @@
     "numero": 2,
     "lignes": [
      "Vois, c’est Marie qui pleure au tombeau :",
-     "“Où est-il ? Et pourquoi n’est-il plus ici ?”",
+     "«Où est-il ? Et pourquoi n’est-il plus ici ?»",
      "Mais elle entend l’appel de son Maître ;",
      "c’est bien lui, c’est Jésus, il est vivant !",
      "Sa voix franchit le temps jusqu’à nous,",
@@ -24813,7 +24961,8 @@
    }
   ],
   "copyright": "© 2005 Kingswaysongs / Thankyou / LTC © Traduction 2010 LTC",
-  "page_pdf": 542
+  "page_pdf": 542,
+  "note": "Ponctuation mise à jour d'après le PDF reflets4.com 2026."
  },
  {
   "recueil": "Reflets",

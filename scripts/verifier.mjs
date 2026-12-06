@@ -12,7 +12,7 @@ const fichier = process.argv[2] || join(racine, "data", "chants.json");
 
 const RECUEILS = ["HEC", "Reflets"];
 const TYPES = ["couplet", "refrain", "pont"];
-const CHAMPS_CHANT = ["recueil", "numero", "titre", "sections", "copyright", "page_pdf", "note"];
+const CHAMPS_CHANT = ["recueil", "numero", "titre", "sous_titre", "sections", "copyright", "page_pdf", "note"];
 
 const erreurs = [];
 const avertissements = [];
@@ -45,6 +45,7 @@ chants.forEach((c, i) => {
   if (!RECUEILS.includes(c.recueil)) err(`${ref} : recueil « ${c.recueil} » inconnu (attendu : ${RECUEILS.join(" ou ")})`);
   if (!Number.isInteger(c.numero) || c.numero < 1) err(`${ref} : numéro invalide (${c.numero})`);
   if (typeof c.titre !== "string" || !c.titre.trim()) err(`${ref} : titre manquant`);
+  if (c.sous_titre !== undefined && (typeof c.sous_titre !== "string" || !c.sous_titre.trim())) err(`${ref} : sous-titre vide`);
   if (!Array.isArray(c.sections) || c.sections.length === 0) err(`${ref} : aucune section (paroles manquantes)`);
 
   // recueils jamais mélangés : toutes les entrées d'un recueil se suivent

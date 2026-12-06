@@ -290,6 +290,7 @@ ${formulaireNumero(rec)}
         corps: `<article class="chant" data-recueil="${rec.slug}" data-numero="${c.numero}">
 <header class="chant-entete">
   <h1><span class="chant-num">${c.numero}</span> <span class="chant-titre">${esc(c.titre)}</span></h1>
+  ${c.sous_titre ? `<p class="chant-sous-titre">${esc(c.sous_titre)}</p>` : ""}
   ${ORNEMENT}
 </header>
 <div class="paroles">
