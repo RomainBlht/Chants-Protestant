@@ -455,6 +455,43 @@ def extract_page(page, flags):
     }
 
 
+# ---------------------------------------------------------------- corrections validées
+# Corrections décidées par le responsable du recueil (décembre 2026), là où le
+# PDF est fautif. Chacune est signalée dans le rapport.
+def corriger_hec_207(c):
+    c["titre"] = "Ô Sauveur, ô vrai Dieu"
+    return "titre absent du PDF : « Ô Sauveur, ô vrai Dieu » (choisi par le responsable)"
+
+
+def corriger_hec_242(c):
+    assert [s.get("numero") for s in c["sections"]] == [1, 2, 1, 2]
+    assert c["sections"][:2] == c["sections"][2:]
+    c["sections"] = c["sections"][:2]
+    return "chant imprimé deux fois dans le PDF : une seule copie gardée"
+
+
+def corriger_hec_202(c):
+    s = c["sections"][2]
+    assert s["numero"] == 2 and s["lignes"][0].startswith("Repos, divin repos")
+    s["numero"] = 3
+    return "3e couplet numéroté « 2 » dans le PDF : renuméroté 3"
+
+
+def corriger_hec_199(c):
+    s = c["sections"][4]
+    assert s["numero"] == 5 and s["lignes"][0] == "Partout avec Jésus ! `"
+    s["lignes"][0] = "Partout avec Jésus !"
+    return "signe parasite « ` » retiré (couplet 5)"
+
+
+CORRECTIONS = {
+    ("HEC", 207): corriger_hec_207,
+    ("HEC", 242): corriger_hec_242,
+    ("HEC", 202): corriger_hec_202,
+    ("HEC", 199): corriger_hec_199,
+}
+
+
 def main():
     chants, rapport = [], []
     with pdfplumber.open(PDF) as pdf:
@@ -479,6 +516,8 @@ def main():
                 if d["copyright"] and d["copyright"].strip().lower() != "texte":
                     chant["copyright"] = d["copyright"]
                 chant["page_pdf"] = pno
+                if (recueil, numero) in CORRECTIONS:
+                    flags.append("CORRECTION VALIDÉE : " + CORRECTIONS[(recueil, numero)](chant))
                 chants.append(chant)
                 if flags:
                     rapport.append({"recueil": recueil, "numero": numero, "page_pdf": pno, "titre": d["titre"], "alertes": flags})

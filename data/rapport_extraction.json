@@ -68,7 +68,8 @@
   "page_pdf": 202,
   "titre": "Partout avec Jésus !",
   "alertes": [
-   "caractère inhabituel : 'Partout avec Jésus ! `'"
+   "caractère inhabituel : 'Partout avec Jésus ! `'",
+   "CORRECTION VALIDÉE : signe parasite « ` » retiré (couplet 5)"
   ]
  },
  {
@@ -77,7 +78,8 @@
   "page_pdf": 205,
   "titre": "Pour le cœur travaillé",
   "alertes": [
-   "numéros de couplets tels qu'imprimés : [1, 2, 2]"
+   "numéros de couplets tels qu'imprimés : [1, 2, 2]",
+   "CORRECTION VALIDÉE : 3e couplet numéroté « 2 » dans le PDF : renuméroté 3"
   ]
  },
  {
@@ -87,7 +89,8 @@
   "titre": null,
   "alertes": [
    "numéro absent de la page : 207 déduit de la position (index du PDF)",
-   "titre absent de la page"
+   "titre absent de la page",
+   "CORRECTION VALIDÉE : titre absent du PDF : « Ô Sauveur, ô vrai Dieu » (choisi par le responsable)"
   ]
  },
  {
@@ -105,7 +108,8 @@
   "page_pdf": 245,
   "titre": "Pour la foi rien n'est impossible",
   "alertes": [
-   "numéros de couplets tels qu'imprimés : [1, 2, 1, 2]"
+   "numéros de couplets tels qu'imprimés : [1, 2, 1, 2]",
+   "CORRECTION VALIDÉE : chant imprimé deux fois dans le PDF : une seule copie gardée"
   ]
  },
  {

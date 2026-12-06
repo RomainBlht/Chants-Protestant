@@ -9889,7 +9889,7 @@
     "type": "couplet",
     "numero": 5,
     "lignes": [
-     "Partout avec Jésus ! `",
+     "Partout avec Jésus !",
      "Rien ne peut m’émouvoir.",
      "Avec lui, la mort même",
      "A perdu son pouvoir.",
@@ -10031,7 +10031,7 @@
    },
    {
     "type": "couplet",
-    "numero": 2,
+    "numero": 3,
     "lignes": [
      "Repos, divin repos ! Nous l’avons sur la terre",
      "En suivant le sentier, tout brillant de clartés,",
@@ -10218,7 +10218,7 @@
  {
   "recueil": "HEC",
   "numero": 207,
-  "titre": "",
+  "titre": "Ô Sauveur, ô vrai Dieu",
   "sections": [
    {
     "type": "couplet",
@@ -12168,34 +12168,6 @@
   "numero": 242,
   "titre": "Pour la foi rien n'est impossible",
   "sections": [
-   {
-    "type": "couplet",
-    "numero": 1,
-    "lignes": [
-     "Pour la foi, rien n’est impossible",
-     "Au grand Dieu dont nous dépendons ;",
-     "Elle est l’œil qui voit l’invisible,",
-     "La main qui s’empare des dons,",
-     "Et la saveur déjà sensible",
-     "Des fruits, bien avant la saison ;",
-     "Traversant le désert terrible,",
-     "Elle a son cœur à la Maison."
-    ]
-   },
-   {
-    "type": "couplet",
-    "numero": 2,
-    "lignes": [
-     "La foi sait se battre sans armes,",
-     "Tout perdre afin de tout gagner,",
-     "Chanter, même en versant des larmes,",
-     "Même en souffrant, déjà régner ;",
-     "Semer, en voyant dans la plaine",
-     "Déjà blanche, au loin, la moisson ;",
-     "Obéissante et souveraine,",
-     "La foi seule a toujours raison."
-    ]
-   },
    {
     "type": "couplet",
     "numero": 1,

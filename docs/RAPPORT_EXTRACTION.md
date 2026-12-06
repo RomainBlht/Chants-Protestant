@@ -38,14 +38,16 @@ Vérifications automatiques faites :
 - numéros, titres et ordre comparés au PDF, page par page : identiques ;
 - échantillon comparé à l'œil : premier, dernier et chants au hasard de chaque recueil, ainsi que toutes les pages signalées.
 
-## 3. Points qui demandent votre décision
+## 3. Corrections décidées par le responsable
 
-| Chant | Problème dans le PDF | Ce que j'ai fait |
+| Chant | Problème dans le PDF | Décision appliquée |
 |---|---|---|
-| **HEC 207** (p. 210) | La page n'a **ni titre ni numéro** (paroles présentes, 3 couplets). | Numéro 207 déduit de la position ; titre laissé **vide**. Sa première ligne est « Ô Sauveur, ô vrai Dieu, toi la vie éternelle, ». |
-| **HEC 242** (p. 245) | Le chant est imprimé **deux fois côte à côte** (couplets 1-2 puis encore 1-2, identiques). | Gardé tel quel (en double). |
-| **HEC 202** (p. 205) | Trois couplets numérotés 1, 2, **2**. | Gardé tel quel. |
-| **HEC 199** (p. 202) | Couplet 5 : « Partout avec Jésus ! **`** » (petit signe parasite). | Gardé tel quel. |
+| **HEC 207** (p. 210) | Page sans titre ni numéro. | Numéro 207 (position dans le recueil), titre « **Ô Sauveur, ô vrai Dieu** ». |
+| **HEC 242** (p. 245) | Chant imprimé deux fois côte à côte. | Une seule copie gardée. |
+| **HEC 202** (p. 205) | Couplets numérotés 1, 2, 2. | 3ᵉ couplet renuméroté **3**. |
+| **HEC 199** (p. 202) | « Partout avec Jésus ! ` » (signe parasite). | Signe « ` » retiré. |
+
+Ces corrections sont écrites dans `scripts/extraire_pdf.py` (liste `CORRECTIONS`).
 
 ## 4. Particularités conservées telles quelles (pour information)
 
@@ -75,7 +77,7 @@ Corrections apportées par le nouveau PDF et reprises :
 - **Reflets 54, 93, 199** : ponctuation et guillemets retouchés (« fort.) », « "Viens !“ », « “Ne crains pas !” »).
 - **Reflets 8** : la mention « texte » provisoire a disparu.
 
-Inchangé (toujours à trancher) : HEC 207 sans titre, HEC 242 en double, HEC 202 (1, 2, 2), HEC 199 (« ` »).
+Non corrigés par le nouveau PDF (voir § 3) : HEC 207, 242, 202, 199.
 
 ## 6. Fichiers
 
