@@ -19,6 +19,15 @@
  },
  {
   "recueil": "HEC",
+  "numero": 52,
+  "page_pdf": 55,
+  "titre": "Amen ! Viens, Seigneur",
+  "alertes": [
+   "vers débordant recollé (1×) : 'Couronné de gloire et d’honneur.'"
+  ]
+ },
+ {
+  "recueil": "HEC",
   "numero": 62,
   "page_pdf": 65,
   "titre": "Oui, nous avons au ciel",
@@ -100,6 +109,15 @@
   ]
  },
  {
+  "recueil": "HEC",
+  "numero": 257,
+  "page_pdf": 260,
+  "titre": "Entends-tu ? Jésus t’appelle",
+  "alertes": [
+   "vers débordant recollé (1×) : 'Le temps fuit, l’heure s’envole ;'"
+  ]
+ },
+ {
   "recueil": "Reflets",
   "numero": 1,
   "page_pdf": 275,
@@ -110,11 +128,11 @@
  },
  {
   "recueil": "Reflets",
-  "numero": 11,
-  "page_pdf": 285,
-  "titre": "Attaché à, la croix pour moi",
+  "numero": 27,
+  "page_pdf": 301,
+  "titre": "Dans tes mains",
   "alertes": [
-   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
+   "vers débordant recollé (1×) : \"Sous ton regard d'amour je pourrai m'épanouir,\""
   ]
  },
  {
@@ -123,8 +141,7 @@
   "page_pdf": 307,
   "titre": "Ensemble nous pouvons",
   "alertes": [
-   "numéros de couplets tels qu'imprimés : [1, 2, 1]",
-   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
+   "numéros de couplets tels qu'imprimés : [1, 2, 1]"
   ]
  },
  {
@@ -138,39 +155,20 @@
  },
  {
   "recueil": "Reflets",
-  "numero": 86,
-  "page_pdf": 360,
-  "titre": "Torrents d’amour",
-  "alertes": [
-   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
-  ]
- },
- {
-  "recueil": "Reflets",
-  "numero": 98,
-  "page_pdf": 372,
-  "titre": "C’est auprès de Dieu",
-  "alertes": [
-   "aucune parole sur la page du PDF (page vide)",
-   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
-  ]
- },
- {
-  "recueil": "Reflets",
-  "numero": 133,
-  "page_pdf": 407,
-  "titre": "Nous te remercions",
-  "alertes": [
-   "mention de droits = « texte » (texte provisoire laissé dans le PDF) : non reprise"
-  ]
- },
- {
-  "recueil": "Reflets",
   "numero": 166,
   "page_pdf": 440,
   "titre": "Amazing grace",
   "alertes": [
    "numéros de couplets tels qu'imprimés : [1, 2, 3, 4, 1, 2, 3, 4]"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 181,
+  "page_pdf": 455,
+  "titre": "Comme un agneau",
+  "alertes": [
+   "vers débordant recollé (1×) : 'À toi gloire et puissance à jamais.'"
   ]
  },
  {
@@ -199,6 +197,24 @@
   "titre": "Que jamais je ne perde ma saveur",
   "alertes": [
    "strophe sans numéro dans un chant à couplets numérotés : 'Je veux être entre tes mains'"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 244,
+  "page_pdf": 518,
+  "titre": "Que ton règne vienne",
+  "alertes": [
+   "vers débordant recollé (1×) : 'Que ton règne vienne, Abba Père !'"
+  ]
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 254,
+  "page_pdf": 528,
+  "titre": "Symbole des apôtres",
+  "alertes": [
+   "vers débordant recollé (2×) : 'Créateur du ciel, Créateur de la terre.'"
   ]
  }
 ]

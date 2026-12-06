@@ -14101,7 +14101,7 @@
     ]
    }
   ],
-  "copyright": "texte © Harmony Musique",
+  "copyright": "© Harmony Musique",
   "page_pdf": 282
  },
  {
@@ -15854,7 +15854,7 @@
     "type": "refrain",
     "lignes": [
      "Tu nous as unis, Jésus, en un seul corps, ) (x 2)",
-     "Et c'est ton Esprit qui rend notre lien fort. )"
+     "Et c'est ton Esprit qui rend notre lien fort.)"
     ]
    },
    {
@@ -17188,7 +17188,7 @@
  {
   "recueil": "Reflets",
   "numero": 89,
-  "titre": "Tu est le créateur",
+  "titre": "Tu es le créateur",
   "sections": [
    {
     "type": "couplet",
@@ -17336,7 +17336,7 @@
     "type": "couplet",
     "numero": 2,
     "lignes": [
-     "L'Esprit saint et l'épouse fidèle disent : \"Viens ! »",
+     "L'Esprit saint et l'épouse fidèle disent : \"Viens !“",
      "C'est leur cœur qui appelle.",
      "Viens, ô Jésus, toi l'époux bien-aimé.",
      "Tous tes élus ne cessent de chanter :"
@@ -17458,7 +17458,24 @@
   "recueil": "Reflets",
   "numero": 98,
   "titre": "C’est auprès de Dieu",
-  "sections": [],
+  "sections": [
+   {
+    "type": "couplet",
+    "lignes": [
+     "C'est auprès de Dieu que je veux me tenir.",
+     "Il est mon Sauveur, mon Roi.",
+     "C'est auprès de Dieu que je peux ressentir",
+     "Tout l'amour qu'il a pour moi.",
+     "C'est auprès de Dieu que je voudrais grandir,",
+     "Entendre le son de sa voix.",
+     "Je viens, je viens devant le trône,",
+     "Par ta grâce, je me tiens en ta présence.",
+     "Je lève les yeux vers le lieu saint",
+     "Pour contempler ta face.",
+     "Je veux rester près de toi."
+    ]
+   }
+  ],
   "page_pdf": 372
  },
  {
@@ -18659,13 +18676,13 @@
      "toujours mon cœur te chantera,",
      "car tu me délivres et chaque fois que j'ai peur,",
      "je m'appuie sur toi, je m'appuie sur toi,",
-     "et dans ma faiblesse, le Seigneur me rend fort.",
-     "Mon seul abri, c'est toi,"
+     "et dans ma faiblesse, le Seigneur me rend fort."
     ]
    },
    {
     "type": "couplet",
     "lignes": [
+     "Mon seul abri, c'est toi,",
      "toujours mon cœur te chantera,",
      "car tu me délivres et chaque fois que j'ai peur,",
      "je m'appuie sur toi."
@@ -19759,7 +19776,7 @@
     ]
    }
   ],
-  "copyright": "texte© 1983 Kingswaysongs / Thankyou / LTC © Traduction 1989 LTC",
+  "copyright": "© 1983 Kingswaysongs / Thankyou / LTC © Traduction 1989 LTC",
   "page_pdf": 430
  },
  {
@@ -19975,10 +19992,10 @@
    {
     "type": "refrain",
     "lignes": [
-     "A toi l'honneur, Agneau de Dieu !",
+     "À toi l'honneur, Agneau de Dieu !",
      "Ton corps brisé sur la croix",
      "a porté notre condamnation.",
-     "A toi l'honneur, Agneau de Dieu !",
+     "À toi l'honneur, Agneau de Dieu !",
      "Ton sang versé sur la croix",
      "est le prix de notre rançon."
     ]
@@ -20813,7 +20830,7 @@
     ]
    }
   ],
-  "copyright": "texte© 1983 Kingswaysongs / Thankyou / LTC © Traduction 1986 JEM / LTC",
+  "copyright": "© 1983 Kingswaysongs / Thankyou / LTC © Traduction 1986 JEM / LTC",
   "page_pdf": 455
  },
  {
@@ -21226,8 +21243,7 @@
     "numero": 1,
     "lignes": [
      "Méprisé, dédaigné par les siens,",
-     "Sans attrait",
-     "pour les regards humains,",
+     "Sans attrait pour les regards humains,",
      "De Dieu et des hommes abandonné,",
      "Jésus s'est livré pour nos péchés."
     ]
@@ -21236,13 +21252,10 @@
     "type": "couplet",
     "numero": 2,
     "lignes": [
-     "Tous errants,",
-     "tels des brebis perdues,",
+     "Tous errants, tels des brebis perdues,",
      "Chacun suivait une voie inconnue.",
-     "Mais il s'est donné",
-     "pour nous sauver,",
-     "Pour nos fautes",
-     "il s'est sacrifié."
+     "Mais il s'est donné pour nous sauver,",
+     "Pour nos fautes il s'est sacrifié."
     ]
    },
    {
@@ -21570,7 +21583,7 @@
     "lignes": [
      "Puisque maintenant tu es vivant,",
      "puisque maintenant tu es puissant,",
-     "parce que tu me dis : «Ne crains pas !»,",
+     "parce que tu me dis : “Ne crains pas !”,",
      "j'ai confiance en toi, j'ai confiance en toi."
     ]
    }
@@ -23292,7 +23305,7 @@
  {
   "recueil": "Reflets",
   "numero": 239,
-  "titre": "Prières en questions",
+  "titre": "Prière en questions",
   "sections": [
    {
     "type": "refrain",
@@ -24224,7 +24237,7 @@
     ]
    }
   ],
-  "copyright": "texte© 1993 Make Way Music",
+  "copyright": "© 1993 Make Way Music",
   "page_pdf": 530
  },
  {
@@ -24688,7 +24701,7 @@
     "type": "couplet",
     "numero": 2,
     "lignes": [
-     "Ta gloire est encor voilée",
+     "Ta gloire est encore voilée",
      "Aux yeux de tes rachetés…",
      "Bientôt sera révélée",
      "Ton ineffable beauté !"

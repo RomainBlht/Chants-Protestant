@@ -65,7 +65,7 @@ def is_accent(ch):
 
 def ch_text(ch):
     t = ch["text"]
-    if t == "�":
+    if t in ("�", "ʼ"):  # apostrophe mal encodée / apostrophe « modificative »
         return "’"
     return LIGATURES.get(t, t)
 
@@ -118,6 +118,38 @@ def words_of(chars):
 
 def join_words(ws):
     return re.sub(r" +", " ", " ".join(w["text"] for w in ws)).strip()
+
+
+# ---------------------------------------------------------------- débordements
+# Dans la version du 1er juin 2020, quelques vers trop longs débordent sur une
+# seconde ligne (simple effet de mise en page : la version précédente du PDF
+# les imprimait sur une seule ligne). On les recolle, et on le signale.
+# numéro de page PDF -> [(début de ligne, suite qui a débordé)]
+LIGNES_DEBORDEES = {
+    55: [("Couronné de gloire et", "d’honneur.")],                      # HEC 52
+    260: [("Le temps fuit, l’heure", "s’envole ;")],                     # HEC 257
+    301: [("Sous ton regard d'amour je pourrai", "m'épanouir,")],         # Reflets 27
+    455: [("À toi gloire et puissance à", "jamais.")],                    # Reflets 181
+    518: [("Que ton règne vienne, Abba Père", "!")],                      # Reflets 244
+    528: [("Créateur du ciel, Créateur de la", "terre.")],                # Reflets 254 (2 fois)
+}
+
+
+def recoller(sections, pno, flags):
+    for debut, suite in LIGNES_DEBORDEES.get(pno, []):
+        n = 0
+        for s in sections:
+            L = s["lignes"]
+            i = 0
+            while i < len(L) - 1:
+                if L[i] == debut and L[i + 1] == suite:
+                    L[i : i + 2] = [debut + " " + suite]
+                    n += 1
+                i += 1
+        if n:
+            flags.append(f"vers débordant recollé ({n}×) : {debut + ' ' + suite!r}")
+        else:
+            flags.append(f"ATTENTION : débordement attendu non trouvé : {debut!r} / {suite!r}")
 
 
 # ---------------------------------------------------------------- colonnes
@@ -269,6 +301,8 @@ def extract_page(page, flags):
     footer = [c for c in rest if c["top"] > 555 and c["size"] < 16]
     body = [c for c in rest if c["top"] <= 555 or c["size"] >= 16]
     copyright_lines = [join_words(words_of(l["chars"])) for l in cluster_lines(footer)]
+    # « texte » = mot provisoire oublié dans le PDF devant certaines mentions ©
+    copyright_lines = [re.sub(r"^texte\s*(?=©)", "", t) for t in copyright_lines]
 
     lines = []
     for l in cluster_lines(body):
@@ -396,6 +430,8 @@ def extract_page(page, flags):
             out["numero"] = s["numero"]
         out["lignes"] = s["lignes"]
         sections.append(out)
+
+    recoller(sections, page.page_number, flags)
 
     nums = numseq(sections)
     if nums and nums != list(range(1, len(nums) + 1)):
