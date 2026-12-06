@@ -23,7 +23,7 @@
   }
   function majCouleurBarre() {
     var meta = document.querySelectorAll('meta[name="theme-color"]');
-    var c = themeEffectif() === "sombre" ? "#1b1814" : "#f7f1e6";
+    var c = themeEffectif() === "sombre" ? "#1c1814" : "#f3ede1";
     meta.forEach(function (m) { m.setAttribute("content", c); m.removeAttribute("media"); });
   }
   document.addEventListener("click", function (e) {
@@ -41,6 +41,13 @@
     else if (a === "fermer") fermerDialogue();
   });
   if (root.dataset.theme) majCouleurBarre();
+
+  // menu « Aa » (taille, thème) : se ferme en touchant ailleurs ou avec Échap
+  var reglages = document.querySelector(".reglages");
+  if (reglages) {
+    document.addEventListener("click", function (e) { if (reglages.open && !reglages.contains(e.target)) reglages.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") reglages.open = false; });
+  }
 
   // ------------------------------------------------------------ taille du texte
   var TAILLES = [0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2, 2.3];

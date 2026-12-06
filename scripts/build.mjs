@@ -76,7 +76,10 @@ function plages(nums) {
 }
 
 // ---------------------------------------------------------------- gabarit commun
-function page({ titre, description = "", corps, recueil = null, type, extraHead = "" }) {
+// petit ornement typographique : filet — losange — filet
+const ORNEMENT = `<div class="ornement" aria-hidden="true"><span></span></div>`;
+
+function page({ titre, description = "", corps, recueil = null, type, extraHead = "", retour = null }) {
   const accent = recueil ? recueil.slug : "neutre";
   return `<!DOCTYPE html>
 <html lang="fr" data-recueil="${accent}">
@@ -85,14 +88,16 @@ function page({ titre, description = "", corps, recueil = null, type, extraHead 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(titre)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">` : ""}
-<meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3ede1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1814" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="${BASE}manifest.webmanifest">
 <link rel="icon" href="${BASE}icones/icone.svg" type="image/svg+xml">
 <link rel="icon" href="${BASE}icones/icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${BASE}icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HEC Reflets">
+<link rel="preload" href="${BASE}polices/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${BASE}polices/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${BASE}${cssNom}">
 <script>
   // appliqué avant l'affichage pour éviter un flash : thème et taille du texte
@@ -109,11 +114,33 @@ ${extraHead}
 </head>
 <body data-page="${type}" data-base="${BASE}">
 <header class="barre">
-  <a class="barre-btn" href="${BASE}" aria-label="Accueil">${icone("accueil")}</a>
-  <span class="barre-titre">${recueil ? esc(recueil.nom) : esc(NOM_SITE)}</span>
-  <button class="barre-btn" type="button" data-action="aller" aria-label="Aller à un numéro">${icone("diese")}</button>
-  <a class="barre-btn" href="${BASE}recherche/" aria-label="Rechercher">${icone("recherche")}</a>
-  <button class="barre-btn" type="button" data-action="theme" aria-label="Changer le thème (clair / sombre)">${icone("theme")}</button>
+  <div class="barre-gauche">${
+    retour
+      ? `<a class="barre-retour" href="${retour.href}">‹ ${esc(retour.texte)}</a>`
+      : type === "accueil"
+      ? ""
+      : `<a class="barre-retour" href="${BASE}">‹ Accueil</a>`
+  }</div>
+  <span class="barre-titre">${recueil ? esc(recueil.long) : esc(NOM_SITE)}</span>
+  <div class="barre-droite">
+    <button class="barre-btn" type="button" data-action="aller" aria-label="Aller à un numéro">${icone("diese")}</button>
+    <a class="barre-btn barre-recherche" href="${BASE}recherche/" aria-label="Rechercher">${icone("recherche")}</a>
+    <details class="reglages">
+      <summary class="barre-btn barre-aa" aria-label="Réglages : taille du texte, thème">Aa</summary>
+      <div class="reglages-panneau">
+        ${
+          type === "chant"
+            ? `<div class="taille" role="group" aria-label="Taille du texte">
+          <span class="reglages-nom">Taille du texte</span>
+          <button type="button" data-action="taille-moins" aria-label="Réduire le texte">A<small>−</small></button>
+          <button type="button" data-action="taille-plus" aria-label="Agrandir le texte">A<small>+</small></button>
+        </div>`
+            : ""
+        }
+        <button class="reglages-theme" type="button" data-action="theme" aria-label="Changer le thème (clair / sombre)">${icone("theme")}<span>Clair / sombre</span></button>
+      </div>
+    </details>
+  </div>
 </header>
 <main id="contenu">
 ${corps}
@@ -178,11 +205,13 @@ ecrire(
     type: "accueil",
     corps: `<img class="accueil-logo" src="${BASE}icones/icone.svg" alt="" width="88" height="88">
 <h1 class="accueil-titre">${esc(NOM_SITE)}</h1>
+${ORNEMENT}
 <nav class="gros-boutons" aria-label="Recueils">
   ${RECUEILS.map(
     (r) => `<a class="gros-bouton gros-${r.slug}" href="${url(r.slug)}">
-    <span class="gros-nom">${esc(r.nom)}</span>
-    <span class="gros-detail">${r.long !== r.nom ? esc(r.long) + " · " : ""}${parRecueil.get(r.id).length} chants</span>
+    <span class="gros-nom">${esc(r.long)}</span>
+    <span class="gros-detail">${r.long !== r.nom ? esc(r.nom) + " · " : ""}${parRecueil.get(r.id).length} chants</span>
+    <span class="gros-fleche" aria-hidden="true">›</span>
   </a>`
   ).join("\n  ")}
 </nav>
@@ -208,8 +237,15 @@ for (const rec of RECUEILS) {
       description: `${rec.long} : ${liste.length} chants.`,
       recueil: rec,
       type: "liste",
-      corps: `<h1 class="liste-titre">${esc(rec.long)}</h1>
-${formulaireNumero(rec)}
+      retour: { href: BASE, texte: "Accueil" },
+      corps: `<h1 class="liste-titre">Table des chants</h1>
+${ORNEMENT}
+<nav class="onglets" aria-label="Recueils et recherche">
+  ${RECUEILS.map(
+    (r) => `<a class="onglet onglet-${r.slug}${r.id === rec.id ? " actif" : ""}" href="${url(r.slug)}"${r.id === rec.id ? ' aria-current="page"' : ""}>${esc(r.nom)}</a>`
+  ).join("\n  ")}
+  <a class="onglet onglet-recherche" href="${BASE}recherche/" aria-label="Rechercher">${icone("recherche")}</a>
+</nav>
 <ol class="liste">
 ${liste
   .map(
@@ -217,7 +253,10 @@ ${liste
       `  <li id="n${c.numero}"><a href="${urlChant(rec, c.numero)}"><span class="num">${c.numero}</span><span class="titre">${esc(c.titre)}</span></a></li>`
   )
   .join("\n")}
-</ol>`,
+</ol>
+<div class="aller-bas">
+${formulaireNumero(rec)}
+</div>`,
     })
   );
 
@@ -226,12 +265,17 @@ ${liste
     const suiv = liste[i + 1];
     const sections = c.sections
       .map((s) => {
-        const lignes = s.lignes.map((l) => `<span class="ligne">${esc(l)}</span>`).join("\n");
+        // une mention imprimée (« Refrain », « Pont : »…) en tête de section sert d'intitulé
+        const etiquette = /^(Refrain|Pont|Pré-refrain)\b/.test(s.lignes[0]) && s.lignes[0].length < 20;
+        const lignes = s.lignes
+          .map((l, i) => `<span class="ligne${i === 0 && etiquette ? " etiquette" : ""}">${esc(l)}</span>`)
+          .join("\n");
+        const avecEtiquette = etiquette ? " etiquetee" : "";
         if (s.type === "refrain")
-          return `<div class="section refrain" role="group" aria-label="Refrain"><p>${lignes}</p></div>`;
-        if (s.type === "pont") return `<div class="section pont" role="group" aria-label="Pont"><p>${lignes}</p></div>`;
+          return `<div class="section refrain${avecEtiquette}" role="group" aria-label="Refrain"><p>${lignes}</p></div>`;
+        if (s.type === "pont") return `<div class="section pont${avecEtiquette}" role="group" aria-label="Pont"><p>${lignes}</p></div>`;
         const num = Number.isInteger(s.numero) ? `<span class="couplet-num" aria-label="Couplet ${s.numero}">${s.numero}.</span>` : "";
-        return `<div class="section couplet${num ? " numerote" : ""}">${num}<p>${lignes}</p></div>`;
+        return `<div class="section couplet${num ? " numerote" : ""}${avecEtiquette}">${num}<p>${lignes}</p></div>`;
       })
       .join("\n");
     const premiereLigne = c.sections[0]?.lignes[0] || "";
@@ -242,29 +286,27 @@ ${liste
         description: premiereLigne,
         recueil: rec,
         type: "chant",
+        retour: { href: `${url(rec.slug)}#n${c.numero}`, texte: "Table" },
         corps: `<article class="chant" data-recueil="${rec.slug}" data-numero="${c.numero}">
 <header class="chant-entete">
-  <p class="chant-recueil"><a href="${url(rec.slug)}#n${c.numero}">${esc(rec.nom)}</a></p>
   <h1><span class="chant-num">${c.numero}</span> <span class="chant-titre">${esc(c.titre)}</span></h1>
+  ${ORNEMENT}
 </header>
 <div class="paroles">
 ${sections}
 </div>
 ${c.copyright ? `<p class="copyright">${esc(c.copyright)}</p>` : ""}
 </article>
-<nav class="nav-chant" aria-label="Chant précédent ou suivant, taille du texte">
+<nav class="nav-chant" aria-label="Chant précédent ou suivant">
   ${
     prec
-      ? `<a class="nav-prec" href="${urlChant(rec, prec.numero)}" rel="prev" aria-label="Chant précédent : ${prec.numero}">${icone("gauche")}<span>${prec.numero}</span></a>`
+      ? `<a class="nav-prec" href="${urlChant(rec, prec.numero)}" rel="prev" aria-label="Chant précédent : ${prec.numero}">‹ précédent</a>`
       : `<span class="nav-prec vide"></span>`
   }
-  <div class="taille" role="group" aria-label="Taille du texte">
-    <button type="button" data-action="taille-moins" aria-label="Réduire le texte">A<small>−</small></button>
-    <button type="button" data-action="taille-plus" aria-label="Agrandir le texte">A<small>+</small></button>
-  </div>
+  <span class="nav-num" aria-hidden="true">— ${c.numero} —</span>
   ${
     suiv
-      ? `<a class="nav-suiv" href="${urlChant(rec, suiv.numero)}" rel="next" aria-label="Chant suivant : ${suiv.numero}"><span>${suiv.numero}</span>${icone("droite")}</a>`
+      ? `<a class="nav-suiv" href="${urlChant(rec, suiv.numero)}" rel="next" aria-label="Chant suivant : ${suiv.numero}">tournez la page ›</a>`
       : `<span class="nav-suiv vide"></span>`
   }
 </nav>`,
@@ -280,6 +322,7 @@ ecrire(
     titre: `Recherche — ${NOM_SITE}`,
     type: "recherche",
     corps: `<h1 class="liste-titre">Recherche</h1>
+${ORNEMENT}
 <form class="recherche" role="search" onsubmit="return false">
   <label for="q" class="aller-label">Titre ou paroles (les accents et majuscules ne comptent pas)</label>
   <input id="q" name="q" type="search" autocomplete="off" placeholder="ex. grâce, Jésus notre…" autofocus>
@@ -297,6 +340,7 @@ ecrire(
     titre: `Page introuvable — ${NOM_SITE}`,
     type: "introuvable",
     corps: `<h1 class="liste-titre">Page introuvable</h1>
+${ORNEMENT}
 <p>Ce chant ou cette page n’existe pas.</p>
 <p><a class="btn-principal" href="${BASE}">Retour à l’accueil</a></p>`,
   })
@@ -315,8 +359,10 @@ ecrire(indexNom, indexJson);
 ecrire(cssNom, css);
 ecrire(jsNom, js.replace("__INDEX_RECHERCHE__", BASE + indexNom));
 
-// Icônes
+// Icônes et polices (EB Garamond, licence SIL OFL, servie par le site : aucune requête externe)
 cpSync(join(SRC, "icones"), join(DIST, "icones"), { recursive: true });
+cpSync(join(SRC, "polices"), join(DIST, "polices"), { recursive: true });
+const POLICES = ["400-normal", "400-italic", "600-normal", "600-italic"].map((v) => `polices/eb-garamond-latin-${v}.woff2`);
 
 // Manifeste (application installable)
 ecrire(
@@ -330,8 +376,8 @@ ecrire(
       start_url: BASE,
       scope: BASE,
       display: "standalone",
-      background_color: "#f7f1e6",
-      theme_color: "#f7f1e6",
+      background_color: "#f3ede1",
+      theme_color: "#f3ede1",
       icons: [
         { src: `${BASE}icones/icone-192.png`, sizes: "192x192", type: "image/png" },
         { src: `${BASE}icones/icone-512.png`, sizes: "512x512", type: "image/png" },
@@ -350,7 +396,7 @@ const pages = [
   "404.html",
   ...RECUEILS.flatMap((r) => [`${r.slug}/`, ...parRecueil.get(r.id).map((c) => `${r.slug}/${c.numero}/`)]),
 ];
-const fichiers = [cssNom, jsNom, indexNom, "manifest.webmanifest", "icones/icone.svg", "icones/icone-32.png", "icones/icone-192.png", "icones/icone-180.png"];
+const fichiers = [cssNom, jsNom, indexNom, "manifest.webmanifest", "icones/icone.svg", "icones/icone-32.png", "icones/icone-192.png", "icones/icone-180.png", ...POLICES];
 const precache = [...fichiers, ...pages].map((p) => BASE + p);
 const version = hash(css + js + indexJson + JSON.stringify(chants) + BASE + readFileSync(join(SRC, "sw.js"), "utf8") + readFileSync(join(ROOT, "scripts", "build.mjs"), "utf8"));
 ecrire(
