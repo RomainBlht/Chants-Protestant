@@ -96,9 +96,10 @@ publié et l'ancienne version reste en ligne. Réglages Vercel : `vercel.json`.
 - `scripts/build.mjs` — génère le site statique (une page par chant : `/hec/12/`, `/reflets/12/`,
   listes, recherche, page 404, manifeste PWA, service worker). Variable `BASE` si le site est servi
   dans un sous-dossier (ex. `BASE=/Chants-Protestant/` pour GitHub Pages).
-- `scripts/serve.mjs` — petit serveur local. `scripts/icones.mjs` — génère les icônes PNG.
+- `scripts/serve.mjs` — petit serveur local.
 - `src/style.css`, `src/app.js` (thème, taille du texte, accès par numéro, recherche, écran allumé),
-  `src/sw.js` (mise en cache de tout le site pour le hors-ligne), `src/icones/`.
+  `src/sw.js` (mise en cache de tout le site pour le hors-ligne), `src/icones/` (logo fourni par le
+  responsable : croix et note de musique ; ne pas le redessiner).
 - `scripts/extraire_pdf.py`, `scripts/comparer_pdf.py` — extraction initiale et contrôle face au PDF.
 
 Aucune dépendance à installer pour le site : Node.js suffit.

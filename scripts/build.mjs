@@ -89,6 +89,7 @@ ${description ? `<meta name="description" content="${esc(description)}">` : ""}
 <meta name="theme-color" content="#1b1814" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="${BASE}manifest.webmanifest">
 <link rel="icon" href="${BASE}icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="${BASE}icones/icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${BASE}icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HEC Reflets">
@@ -175,7 +176,8 @@ ecrire(
     titre: NOM_SITE,
     description: "Les paroles des chants des recueils Hymnes et Cantiques (HEC) et Reflets.",
     type: "accueil",
-    corps: `<h1 class="accueil-titre">${esc(NOM_SITE)}</h1>
+    corps: `<img class="accueil-logo" src="${BASE}icones/icone.svg" alt="" width="88" height="88">
+<h1 class="accueil-titre">${esc(NOM_SITE)}</h1>
 <nav class="gros-boutons" aria-label="Recueils">
   ${RECUEILS.map(
     (r) => `<a class="gros-bouton gros-${r.slug}" href="${url(r.slug)}">
@@ -348,7 +350,7 @@ const pages = [
   "404.html",
   ...RECUEILS.flatMap((r) => [`${r.slug}/`, ...parRecueil.get(r.id).map((c) => `${r.slug}/${c.numero}/`)]),
 ];
-const fichiers = [cssNom, jsNom, indexNom, "manifest.webmanifest", "icones/icone.svg", "icones/icone-192.png", "icones/icone-180.png"];
+const fichiers = [cssNom, jsNom, indexNom, "manifest.webmanifest", "icones/icone.svg", "icones/icone-32.png", "icones/icone-192.png", "icones/icone-180.png"];
 const precache = [...fichiers, ...pages].map((p) => BASE + p);
 const version = hash(css + js + indexJson + JSON.stringify(chants) + BASE + readFileSync(join(SRC, "sw.js"), "utf8") + readFileSync(join(ROOT, "scripts", "build.mjs"), "utf8"));
 ecrire(
