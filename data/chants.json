@@ -17459,38 +17459,14 @@
     ]
    }
   ],
-  "page_pdf": 372
+  "page_pdf": 372,
+  "copyright": "© 1993 Charly et Isabelle Siounath / LTC",
+  "note": "Mention de droits ajoutée d'après le PDF reflets4.com 2026 (dans le PDF 2020, elle était décalée sur le 99)."
  },
  {
   "recueil": "Reflets",
   "numero": 99,
   "titre": "Avec nous tous les jours",
-  "sections": [
-   {
-    "type": "couplet",
-    "lignes": [
-     "C'est auprès de Dieu que je veux me tenir.",
-     "Il est mon Sauveur, mon Roi.",
-     "C'est auprès de Dieu que je peux ressentir",
-     "Tout l'amour qu'il a pour moi.",
-     "C'est auprès de Dieu que je voudrais grandir,",
-     "Entendre le son de sa voix.",
-     "Je viens, je viens devant le trône,",
-     "Par ta grâce, je me tiens en ta présence.",
-     "Je lève les yeux vers le lieu saint",
-     "Pour contempler ta face.",
-     "Je veux rester près de toi."
-    ]
-   }
-  ],
-  "copyright": "© 1993 Charly et Isabelle Siounath / LTC",
-  "page_pdf": 373,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Avec nous tous le jours »)."
- },
- {
-  "recueil": "Reflets",
-  "numero": 100,
-  "titre": "Béni soit le lien",
   "sections": [
    {
     "type": "couplet",
@@ -17504,8 +17480,57 @@
    }
   ],
   "copyright": "© La Maison de la Bible",
+  "page_pdf": 373,
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Avec nous tous le jours »). Paroles et droits rétablis (PDF 2020 décalé : le 99 répétait le 98) d'après le PDF reflets4.com 2026."
+ },
+ {
+  "recueil": "Reflets",
+  "numero": 100,
+  "titre": "Béni soit le lien",
+  "sections": [
+   {
+    "type": "couplet",
+    "numero": 1,
+    "lignes": [
+     "Béni soit le lien",
+     "Qui nous unit en Christ,",
+     "Le saint amour, l'amour divin",
+     "Que verse en nous l'Esprit !"
+    ]
+   },
+   {
+    "type": "couplet",
+    "numero": 2,
+    "lignes": [
+     "Au ciel, vers notre Dieu,",
+     "Avec joie et ferveur,",
+     "S'élèvent nos chants et nos vœux,",
+     "Parfum doux au Seigneur."
+    ]
+   },
+   {
+    "type": "couplet",
+    "numero": 3,
+    "lignes": [
+     "Nous mettons en commun",
+     "Nos fardeaux, nos labeurs ;",
+     "En Jésus nous ne sommes qu'un",
+     "Dans la joie et les pleurs !"
+    ]
+   },
+   {
+    "type": "couplet",
+    "numero": 4,
+    "lignes": [
+     "Si nous devons bientôt",
+     "Quitter ces lieux bénis,",
+     "Nous nous retrouverons là-haut,",
+     "Pour toujours réunis."
+    ]
+   }
+  ],
   "page_pdf": 374,
-  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Bénis soit le lien »)."
+  "note": "Titre corrigé d'après le PDF reflets4.com 2026 (ancien titre : « Bénis soit le lien »). Paroles rétablies d'après le PDF reflets4.com 2026, page 100 (le PDF 2020 y imprimait les paroles du 99) ; pas de mention de droits dans ce PDF."
  },
  {
   "recueil": "Reflets",
@@ -20131,8 +20156,9 @@
     ]
    }
   ],
-  "copyright": "tex© 1980 APV/Danie Hurtrelte",
-  "page_pdf": 439
+  "copyright": "© 1980 APV/Danie Hurtrel",
+  "page_pdf": 439,
+  "note": "Mention de droits corrigée d'après le PDF reflets4.com 2026 (était « tex© 1980 APV/Danie Hurtrelte »)."
  },
  {
   "recueil": "Reflets",
@@ -20767,10 +20793,24 @@
      "Que Dieu t'entoure de son amour",
      "Tout au long du chemin des jours."
     ]
+   },
+   {
+    "type": "couplet",
+    "lignes": [
+     "Ensemble nous voulons vous dire",
+     "Que Dieu se réjouit de vous bénir !",
+     "Que cette année de vie nouvelle",
+     "Qui s'ouvre à vous soit claire et belle.",
+     "Que Dieu vous porte son amour",
+     "Tout au long du chemin des jours.",
+     "Que Dieu vous porte son amour",
+     "Tout au long du chemin des jours."
+    ]
    }
   ],
   "copyright": "© Musyfée",
-  "page_pdf": 454
+  "page_pdf": 454,
+  "note": "Version « vous » ajoutée d'après le PDF reflets4.com 2026 (reprise « x 2 » écrite en entier, comme la première version)."
  },
  {
   "recueil": "Reflets",

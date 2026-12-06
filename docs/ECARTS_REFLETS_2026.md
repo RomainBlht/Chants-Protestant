@@ -25,8 +25,9 @@ Les écarts suivants du tableau 2 **ont été corrigés** sur le site, d'après 
 148, 166, 168, 184 (ligne « Ton dernier repas… » retirée), 187, 267, et 122 (seulement « Jésus-Christ
 est descendu », seule forme avec trait d'union dans le PDF 2026).
 
-Non corrigé, en attente de décision : **180** (le PDF 2026 ajoute une 2e version « vous » du chant),
-**98-99-100** (erreur du PDF 2020, § 1), **165** (mention de droits), et les autres lignes des tableaux.
+Corrigés ensuite, le même jour : **98-99-100** (paroles et mentions de droits remises à leur place,
+§ 1), **165** (mention de droits « © 1980 APV/Danie Hurtrel ») et **180** (version « vous » ajoutée).
+Les autres lignes des tableaux ne sont pas corrigées.
 
 ## 1. Erreur importante : Reflets 98, 99 et 100
 
