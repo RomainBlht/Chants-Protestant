@@ -1,4 +1,4 @@
-/* Recueil de chants — interactions (aucune dépendance, aucun traceur). */
+/* HEC Reflets — interactions (aucune dépendance, aucun traceur). */
 (function () {
   "use strict";
 

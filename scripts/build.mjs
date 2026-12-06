@@ -17,7 +17,7 @@ let BASE = process.env.BASE || "/";
 if (!BASE.startsWith("/")) BASE = "/" + BASE;
 if (!BASE.endsWith("/")) BASE += "/";
 
-const NOM_SITE = "Recueil de chants";
+const NOM_SITE = "HEC Reflets";
 const RECUEILS = [
   { id: "HEC", slug: "hec", nom: "HEC", long: "Hymnes et Cantiques" },
   { id: "Reflets", slug: "reflets", nom: "Reflets", long: "Reflets" },
@@ -91,7 +91,7 @@ ${description ? `<meta name="description" content="${esc(description)}">` : ""}
 <link rel="icon" href="${BASE}icones/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${BASE}icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Chants">
+<meta name="apple-mobile-web-app-title" content="HEC Reflets">
 <link rel="stylesheet" href="${BASE}${cssNom}">
 <script>
   // appliqué avant l'affichage pour éviter un flash : thème et taille du texte
@@ -322,7 +322,7 @@ ecrire(
   JSON.stringify(
     {
       name: NOM_SITE,
-      short_name: "Chants",
+      short_name: "HEC Reflets",
       description: "Paroles des chants HEC et Reflets, disponibles hors ligne.",
       lang: "fr",
       start_url: BASE,

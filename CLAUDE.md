@@ -1,4 +1,4 @@
-# Recueil de chants — consignes pour Claude
+# HEC Reflets — consignes pour Claude
 
 ## Rôle du site
 
@@ -82,11 +82,12 @@ corrections faits depuis. (Pour comparer avec le PDF, l'écrire dans un autre fi
 | Tester le site en local (http://localhost:8080) | `npm run dev` |
 | Comparer les données au PDF (nombre, numéros, titres, ordre) | `python3 scripts/comparer_pdf.py` (requiert `pip install pdfplumber`) |
 
-**Mettre en ligne** : enregistrer les modifications sur la branche `main` du dépôt GitHub
-(`git add -A && git commit -m "…" && git push origin main`, ou via une pull request fusionnée).
-Le workflow `.github/workflows/deploy.yml` vérifie les données, génère le site et le publie
-automatiquement sur GitHub Pages (une à deux minutes). Si la vérification échoue, rien n'est publié.
-Le site est aussi prêt pour Vercel (`vercel.json`) ou Netlify (`netlify.toml`).
+**Mettre en ligne** : le site est hébergé sur **Vercel** (projet `hec-reflets`, équipe « Rom »),
+relié au dépôt GitHub. Il suffit d'enregistrer les modifications (commit) et de les envoyer (push) sur
+la branche de production du projet Vercel : Vercel lance `npm run build` (qui vérifie d'abord les
+données) et publie le dossier `dist/` en une à deux minutes. Si la vérification échoue, rien n'est
+publié et l'ancienne version reste en ligne. Réglages Vercel : `vercel.json`.
+(Le site reste aussi prêt pour GitHub Pages via `.github/workflows/deploy.yml`, ou Netlify via `netlify.toml`.)
 
 ## Organisation du code
 

@@ -1,4 +1,4 @@
-# Recueil de chants — HEC et Reflets
+# HEC Reflets — recueil de chants
 
 Site web statique, pensé pour le téléphone, qui affiche les paroles des recueils
 **Hymnes et Cantiques (HEC)** et **Reflets** pendant le culte.
