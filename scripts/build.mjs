@@ -216,13 +216,6 @@ ${ORNEMENT}
   ).join("\n  ")}
 </nav>
 ${formulaireNumero(null)}
-<form class="recherche-accueil" action="${BASE}recherche/" role="search">
-  <label for="q-accueil" class="aller-label">Rechercher un titre ou des paroles</label>
-  <div class="aller-ligne">
-    <input id="q-accueil" name="q" type="search" placeholder="ex. grâce, Jésus notre…" autocomplete="off">
-    <button type="submit" class="btn-principal">Chercher</button>
-  </div>
-</form>
 <p class="pied">Fonctionne sans connexion une fois ouvert. Ajoutez-le à l’écran d’accueil de votre téléphone.</p>`,
   })
 );
