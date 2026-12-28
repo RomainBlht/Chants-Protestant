@@ -450,3 +450,10 @@ mark { background: color-mix(in srgb, var(--rouge) 18%, transparent); color: inh
 .hec-version { max-width: 15rem; margin: 1.25rem auto 0; text-align: center; font-size: 0.85rem; }
 .hec-version .aller-label { margin-bottom: 0.3rem; }
 .hec-version .choix span { min-height: 2rem; letter-spacing: 0.08em; }
+
+/* message affiché juste après avoir tapé le code */
+.prive-bienvenue { border: 1px solid var(--bord); border-left: 3px solid var(--rouge); background: var(--fond-2); border-radius: 4px; padding: 1rem 1.1rem; margin: 0.5rem 0 2rem; line-height: 1.4; font-size: 0.92rem; }
+.prive-bienvenue p { margin: 0 0 0.7rem; }
+.prive-bienvenue-titre { font-style: italic; font-size: 1.15rem; color: var(--rouge); }
+.prive-bienvenue-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0 !important; }
+.prive-bienvenue-actions a { text-decoration: none; }
