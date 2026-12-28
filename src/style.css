@@ -102,7 +102,14 @@ main {
   background: var(--fond);
   border-bottom: 1px solid var(--bord);
 }
-.barre-gauche { min-width: 0; }
+.barre-gauche { min-width: 0; display: flex; align-items: center; gap: 0.35rem; }
+.titre-court { display: none; }
+@media (max-width: 26rem) {
+  [data-page="chant"] .titre-long { display: none; }
+  [data-page="chant"] .titre-court { display: inline; }
+}
+.barre-poisson { display: grid; place-items: center; height: 2.75rem; color: var(--rouge); flex: none; }
+.barre-poisson svg { width: 2rem; height: auto; display: block; }
 .barre-retour {
   display: inline-flex;
   align-items: center;

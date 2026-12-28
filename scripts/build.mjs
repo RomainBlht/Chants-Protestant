@@ -114,14 +114,20 @@ ${extraHead}
 </head>
 <body data-page="${type}" data-base="${BASE}">
 <header class="barre">
-  <div class="barre-gauche">${
+  <div class="barre-gauche"><a class="barre-poisson" href="${BASE}" aria-label="Accueil"><svg viewBox="0 0 36 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 10Q17-5 33 18M2.5 10Q17 25 33 2"/></svg></a>${
     retour
       ? `<a class="barre-retour" href="${retour.href}">‹ ${esc(retour.texte)}</a>`
       : type === "accueil"
       ? ""
       : `<a class="barre-retour" href="${BASE}">‹ Accueil</a>`
   }</div>
-  <span class="barre-titre">${recueil ? esc(recueil.long) : esc(NOM_SITE)}</span>
+  <span class="barre-titre">${
+    recueil
+      ? recueil.long !== recueil.nom
+        ? `<span class="titre-long">${esc(recueil.long)}</span><span class="titre-court" aria-hidden="true">${esc(recueil.nom)}</span>`
+        : esc(recueil.long)
+      : esc(NOM_SITE)
+  }</span>
   <div class="barre-droite">
     <button class="barre-btn" type="button" data-action="aller" aria-label="Aller à un numéro">${icone("diese")}</button>
     <a class="barre-btn barre-recherche" href="${BASE}recherche/" aria-label="Rechercher">${icone("recherche")}</a>
