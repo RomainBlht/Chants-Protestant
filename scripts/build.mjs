@@ -229,8 +229,7 @@ ecrire(
     titre: NOM_SITE,
     description: "Les paroles des chants des recueils Hymnes et Cantiques (HEC) et Reflets.",
     type: "accueil",
-    corps: `<img class="accueil-logo" src="${BASE}icones/icone.svg" alt="" width="88" height="88">
-<h1 class="accueil-titre">${esc(NOM_SITE)}</h1>
+    corps: `<h1 class="accueil-titre">${esc(NOM_SITE)}</h1>
 ${ORNEMENT}
 <nav class="gros-boutons" aria-label="Recueils">
   ${RECUEILS.map(

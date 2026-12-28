@@ -133,7 +133,8 @@ publié et l'ancienne version reste en ligne. Réglages Vercel : `vercel.json`.
 - `scripts/serve.mjs` — petit serveur local.
 - `src/style.css`, `src/app.js` (thème, taille du texte, accès par numéro, recherche, écran allumé),
   `src/sw.js` (mise en cache de tout le site pour le hors-ligne), `src/polices/` (police EB Garamond, licence libre OFL, servie par le site lui-même), `src/icones/` (logo fourni par le
-  responsable : poisson orange sur fond sombre, « HEC – REFLETS » ; ne pas le redessiner).
+  responsable : poisson orange sur fond sombre, « HEC – REFLETS » ; ne pas le redessiner ; utilisé seulement pour les icônes de l'application et
+  l'onglet, pas sur l'accueil).
 - `scripts/extraire_pdf.py`, `scripts/comparer_pdf.py` — extraction initiale et contrôle face au PDF.
 - `scripts/extraire_reflets4.py` — extraction des nouveaux Reflets depuis le PDF de reflets4.com, dans
   un fichier à part (ex. `python3 scripts/extraire_reflets4.py reflets4-paroles.pdf 321 340 /tmp/n.json`),
