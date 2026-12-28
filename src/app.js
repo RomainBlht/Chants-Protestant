@@ -263,6 +263,8 @@
     var retour = document.querySelector(".barre-retour");
     var titreBarre = document.querySelector(".barre-titre");
     var donnees = null;
+    var cleAes = null;
+    var urlsImages = [];
     var CLE = "code-prive";
 
     function deb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
@@ -273,7 +275,10 @@
           return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: deb64(env.sel), iterations: env.iterations }, base,
             { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
         })
-        .then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64(env.iv) }, k, deb64(env.donnees)); })
+        .then(function (k) {
+          cleAes = k;
+          return crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64(env.iv) }, k, deb64(env.donnees));
+        })
         .then(function (b) { return JSON.parse(new TextDecoder().decode(b)); });
     }
     function lireCode() { try { return localStorage.getItem(CLE) || sessionStorage.getItem(CLE); } catch (e) { return null; } }
@@ -332,8 +337,37 @@
         return '<div class="section couplet' + (num ? " numerote" : "") + et + '">' + num + "<p>" + lignes + "</p></div>";
       }).join("\n");
     }
+    // partition : images chiffrées (12 octets d'IV puis le chiffré), déchiffrées dans le navigateur
+    function chargerPartition(boite, ids) {
+      ids.forEach(function (id) {
+        var img = document.createElement("img");
+        img.alt = "Partition, page " + (boite.children.length + 1);
+        img.className = "partition-page chargement";
+        boite.appendChild(img);
+        fetch(BASE + "prive/p/" + id + ".bin")
+          .then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+          .then(function (buf) {
+            var t = new Uint8Array(buf);
+            return crypto.subtle.decrypt({ name: "AES-GCM", iv: t.slice(0, 12) }, cleAes, t.slice(12));
+          })
+          .then(function (png) {
+            var u = URL.createObjectURL(new Blob([png], { type: "image/png" }));
+            urlsImages.push(u);
+            img.src = u;
+            img.classList.remove("chargement");
+          })
+          .catch(function () { img.classList.remove("chargement"); img.alt = "Page indisponible (hors connexion ?)"; img.classList.add("erreur"); });
+      });
+    }
+    function lireVue() { try { return localStorage.getItem("prive-vue") || "partition"; } catch (e) { return "partition"; } }
+    contenu.addEventListener("change", function (e) {
+      if (e.target.name === "vue") { try { localStorage.setItem("prive-vue", e.target.value); } catch (x) {} afficher(); }
+    });
+
     function afficher() {
       if (!donnees) return;
+      urlsImages.forEach(function (u) { URL.revokeObjectURL(u); });
+      urlsImages = [];
       var m = location.hash.match(/^#\/([a-z0-9-]+)(?:\/(\d+))?$/);
       var rec = m && donnees.recueils.filter(function (r) { return r.slug === m[1]; })[0];
       var html;
@@ -367,15 +401,26 @@
       var c = rec.chants[i], prec = rec.chants[i - 1], suiv = rec.chants[i + 1];
       try { sessionStorage.setItem("prive-dernier", c.numero); } catch (e) {}
       majBarre("Table", "#/" + rec.slug, rec.nom);
+      var aParoles = c.sections && c.sections.length > 0;
+      var aPartition = c.partition && c.partition.length > 0;
+      var vue = !aPartition ? "paroles" : !aParoles ? "partition" : lireVue();
+      var bascule = aPartition
+        ? '<div class="choix-recueil vue-choix" role="radiogroup" aria-label="Affichage">' +
+          '<label class="choix"><input type="radio" name="vue" value="paroles"' + (vue === "paroles" ? " checked" : "") + (aParoles ? "" : " disabled") +
+          '><span>Paroles</span></label><label class="choix"><input type="radio" name="vue" value="partition"' + (vue === "partition" ? " checked" : "") +
+          "><span>Partition</span></label></div>" + (aParoles ? "" : '<p class="vue-info">Paroles pas encore saisies pour ce chant.</p>')
+        : "";
       contenu.innerHTML = '<article class="chant"><header class="chant-entete"><h1><span class="chant-num">' + c.numero +
         '</span> <span class="chant-titre">' + h(c.titre) + "</span></h1>" +
-        (c.sous_titre ? '<p class="chant-sous-titre">' + h(c.sous_titre) + "</p>" : "") + ORNEMENT + "</header>" +
-        '<div class="paroles">' + sections(c) + "</div>" + (c.copyright ? '<p class="copyright">' + h(c.copyright) + "</p>" : "") + "</article>" +
+        (c.sous_titre ? '<p class="chant-sous-titre">' + h(c.sous_titre) + "</p>" : "") + ORNEMENT + bascule + "</header>" +
+        (vue === "partition" ? '<div class="partition"></div>' : '<div class="paroles">' + sections(c) + "</div>") +
+        (c.copyright ? '<p class="copyright">' + h(c.copyright) + "</p>" : "") + "</article>" +
         '<nav class="nav-chant" aria-label="Chant précédent ou suivant">' +
         (prec ? '<a class="nav-prec" href="#/' + h(rec.slug) + "/" + prec.numero + '" rel="prev" aria-label="Chant précédent : ' + prec.numero + '">‹ précédent</a>' : '<span class="nav-prec vide"></span>') +
         '<span class="nav-num" aria-hidden="true">— ' + c.numero + " —</span>" +
         (suiv ? '<a class="nav-suiv" href="#/' + h(rec.slug) + "/" + suiv.numero + '" rel="next" aria-label="Chant suivant : ' + suiv.numero + '">tournez la page ›</a>' : '<span class="nav-suiv vide"></span>') +
         "</nav>";
+      if (vue === "partition") chargerPartition(contenu.querySelector(".partition"), c.partition);
       window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", afficher);

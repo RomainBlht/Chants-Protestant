@@ -423,6 +423,15 @@ mark { background: color-mix(in srgb, var(--rouge) 18%, transparent); color: inh
 .prive-souvenir input { width: 1.1rem; height: 1.1rem; accent-color: var(--rouge); }
 .prive-vide { text-align: center; color: var(--texte-doux); font-style: italic; }
 .liste-prive { margin-right: 0; }
+.vue-choix { max-width: 16rem; margin: 0 auto; }
+.vue-choix input:disabled + span { opacity: 0.4; }
+.vue-info { margin: 0.4rem 0 0; color: var(--texte-doux); font-style: italic; font-size: 0.95rem; }
+.partition { margin: 1rem -0.75rem 0; }
+.partition-page { display: block; width: 100%; height: auto; margin: 0 auto 0.75rem; max-width: 34rem; mix-blend-mode: multiply; }
+.partition-page.chargement { aspect-ratio: 866 / 1260; background: var(--fond-2); }
+.partition-page.erreur { padding: 1rem; color: var(--texte-doux); font-style: italic; }
+:root[data-theme="sombre"] .partition-page { filter: invert(1); mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) .partition-page { filter: invert(1); mix-blend-mode: screen; } }
 
 /* ---------------------------------------------------------------- tablette / ordinateur */
 @media (min-width: 48rem) {

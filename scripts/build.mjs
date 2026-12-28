@@ -343,6 +343,8 @@ if (existsSync(FICHIER_PRIVE)) {
   const txt = JSON.stringify(env);
   priveNom = `prive/donnees.${hash(txt)}.json`;
   ecrire(priveNom, txt);
+  // images chiffrées des partitions (chargées à la demande, pas mises en cache d'avance)
+  if (existsSync(join(ROOT, "data", "prives"))) cpSync(join(ROOT, "data", "prives"), join(DIST, "prive", "p"), { recursive: true });
 }
 ecrire(
   join("prive", "index.html"),

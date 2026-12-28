@@ -93,6 +93,11 @@ le navigateur. Il n'apparaît ni dans la recherche ni dans les listes publiques.
   `scripts/prives.mjs`, mêmes règles que les chants publics), puis
   `CODE=… node scripts/prives.mjs remplacer /tmp/prives.json`, puis `npm run build`.
 - Changer le code : `ANCIEN=… CODE=… node scripts/prives.mjs changer-code`.
+- Partitions : un chant peut avoir `"partition": ["/chemin/page.png", …]` (images, dans l'ordre) ; à
+  l'enregistrement, chaque image est chiffrée dans `data/prives/<id>.bin` et le chemin remplacé par
+  l'id. Le site les déchiffre à la demande (bascule « Paroles / Partition ») ; elles ne sont pas
+  téléchargées d'avance. Recueil actuel : « Nouveaux HEC » (Hymnes et Cantiques 2022, EBLC, 304 chants,
+  partitions seulement, sans paroles saisies) — usage personnel uniquement, conformément à sa notice.
 - Le code est demandé au responsable ; ne l'écrire dans aucun fichier du dépôt. Sans le code, le
   contenu est perdu (il n'y a pas de copie en clair).
 
