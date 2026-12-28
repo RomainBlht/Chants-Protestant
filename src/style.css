@@ -193,7 +193,7 @@ main {
 }
 .btn-principal { border: 0; background: var(--rouge); color: var(--fond); }
 .btn-secondaire { border: 1px solid var(--bord); background: transparent; color: var(--texte); }
-input[type="text"], input[type="search"] {
+input[type="text"], input[type="search"], input[type="password"] {
   width: 100%;
   min-height: 2.75rem;
   padding: 0 0.25rem;
@@ -415,6 +415,14 @@ dialog .aller-numero { font-size: 2.2rem; text-align: center; min-height: 3.5rem
 .res-extrait { display: block; color: var(--texte-doux); font-size: 1rem; margin-top: 0.1rem; }
 mark { background: color-mix(in srgb, var(--rouge) 18%, transparent); color: inherit; border-radius: 2px; padding: 0 0.1em; }
 .resultats .res-num-direct a { background: var(--fond-2); }
+
+/* ---------------------------------------------------------------- espace personnel */
+.prive-code { margin-top: 0; }
+.prive-code .liste-titre { margin-bottom: 0; }
+.prive-souvenir { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; color: var(--texte-doux); font-style: italic; }
+.prive-souvenir input { width: 1.1rem; height: 1.1rem; accent-color: var(--rouge); }
+.prive-vide { text-align: center; color: var(--texte-doux); font-style: italic; }
+.liste-prive { margin-right: 0; }
 
 /* ---------------------------------------------------------------- tablette / ordinateur */
 @media (min-width: 48rem) {

@@ -80,6 +80,22 @@ Le responsable donne les paroles en texte, en photo ou en PDF.
 ⚠ Ne pas relancer `scripts/extraire_pdf.py` sur `data/chants.json` : il écraserait les ajouts et
 corrections faits depuis. (Pour comparer avec le PDF, l'écrire dans un autre fichier.)
 
+## Espace personnel (le poisson, en haut à gauche)
+
+Le poisson mène à `/prive/` : un code donne accès aux chants personnels du responsable (pour son
+usage à lui seul ; le code ne doit pas être partagé, sinon c'est une diffusion comme le site public).
+Le dépôt GitHub est **public** : ces chants ne sont **jamais** enregistrés en clair. Seul
+`data/prives.chiffre.json` (chiffré avec le code, AES-GCM) est enregistré ; le site le déchiffre dans
+le navigateur. Il n'apparaît ni dans la recherche ni dans les listes publiques.
+
+- Voir le contenu : `CODE=… node scripts/prives.mjs voir /tmp/prives.json`
+- Ajouter ou corriger un chant : modifier `/tmp/prives.json` (format décrit en tête de
+  `scripts/prives.mjs`, mêmes règles que les chants publics), puis
+  `CODE=… node scripts/prives.mjs remplacer /tmp/prives.json`, puis `npm run build`.
+- Changer le code : `ANCIEN=… CODE=… node scripts/prives.mjs changer-code`.
+- Le code est demandé au responsable ; ne l'écrire dans aucun fichier du dépôt. Sans le code, le
+  contenu est perdu (il n'y a pas de copie en clair).
+
 ## Commandes
 
 | Action | Commande |

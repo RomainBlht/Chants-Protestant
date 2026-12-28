@@ -113,10 +113,7 @@
   }
 
   // ------------------------------------------------------------ page d'un chant
-  if (PAGE === "chant") {
-    var art = document.querySelector(".chant");
-    stocker("recueil", art.dataset.recueil);
-
+  function modeLecture() {
     // flèches du clavier (ordinateur)
     document.addEventListener("keydown", function (e) {
       if (e.target.closest("input, dialog")) return;
@@ -137,6 +134,12 @@
     document.addEventListener("visibilitychange", garderAllume);
     // certains navigateurs exigent un geste de l'utilisateur
     document.addEventListener("pointerdown", garderAllume, { passive: true });
+  }
+
+  if (PAGE === "chant") {
+    var art = document.querySelector(".chant");
+    stocker("recueil", art.dataset.recueil);
+    modeLecture();
   }
 
   // ------------------------------------------------------------ recherche
@@ -249,6 +252,137 @@
       etat.textContent = res.length === 0 && !html ? "Aucun chant trouvé." :
         res.length + " chant" + (res.length > 1 ? "s" : "") + " trouvé" + (res.length > 1 ? "s" : "") + (res.length > max ? " (" + max + " premiers affichés)" : "") + ".";
     }
+  }
+
+  // ------------------------------------------------------------ espace personnel (chants chiffrés)
+  if (PAGE === "prive") {
+    var boite = document.querySelector(".prive");
+    var formCode = boite.querySelector(".prive-code");
+    var contenu = boite.querySelector(".prive-contenu");
+    var msgCode = formCode.querySelector(".aller-message");
+    var retour = document.querySelector(".barre-retour");
+    var titreBarre = document.querySelector(".barre-titre");
+    var donnees = null;
+    var CLE = "code-prive";
+
+    function deb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+    function dechiffrer(code, env) {
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"])
+        .then(function (base) {
+          return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: deb64(env.sel), iterations: env.iterations }, base,
+            { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        })
+        .then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64(env.iv) }, k, deb64(env.donnees)); })
+        .then(function (b) { return JSON.parse(new TextDecoder().decode(b)); });
+    }
+    function lireCode() { try { return localStorage.getItem(CLE) || sessionStorage.getItem(CLE); } catch (e) { return null; } }
+    function oublierCode() { try { localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); } catch (e) {} }
+
+    function ouvrir(code, souvenir, silencieux) {
+      if (!boite.dataset.prive) { msgCode.textContent = "L’espace personnel n’est pas encore créé."; return; }
+      if (!window.crypto || !crypto.subtle) { msgCode.textContent = "Ce navigateur ne permet pas d’ouvrir l’espace personnel."; return; }
+      msgCode.textContent = silencieux ? "" : "Vérification…";
+      fetch(boite.dataset.prive)
+        .then(function (r) { return r.json(); })
+        .then(function (env) { return dechiffrer(code, env); })
+        .then(function (d) {
+          donnees = d;
+          try {
+            if (souvenir) localStorage.setItem(CLE, code); else { localStorage.removeItem(CLE); sessionStorage.setItem(CLE, code); }
+          } catch (e) {}
+          formCode.hidden = true;
+          contenu.hidden = false;
+          afficher();
+        })
+        .catch(function () {
+          oublierCode();
+          formCode.hidden = false;
+          msgCode.textContent = silencieux ? "" : "Code incorrect.";
+          var ch = formCode.querySelector(".prive-champ");
+          ch.select();
+        });
+    }
+    formCode.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = formCode.querySelector(".prive-champ").value;
+      if (!code) { msgCode.textContent = "Tapez le code."; return; }
+      ouvrir(code, formCode.querySelector('[name="souvenir"]').checked, false);
+    });
+    contenu.addEventListener("click", function (e) {
+      if (e.target.closest("[data-verrouiller]")) { oublierCode(); location.hash = ""; location.reload(); }
+    });
+
+    function h(s) { return echapper(String(s == null ? "" : s)).replace(/'/g, "&#39;"); }
+    var ORNEMENT = '<div class="ornement" aria-hidden="true"><span></span></div>';
+    function majBarre(texte, lien, titre) {
+      if (retour) { retour.textContent = "‹ " + texte; retour.setAttribute("href", lien); }
+      if (titreBarre) titreBarre.textContent = titre;
+    }
+    function sections(c) {
+      return c.sections.map(function (s) {
+        var etiquette = /^(Refrain|Pont|Pré-refrain)\s*(:|\(x\s*\d+\))?$/.test(s.lignes[0]);
+        var lignes = s.lignes.map(function (l, i) {
+          return '<span class="ligne' + (i === 0 && etiquette ? " etiquette" : "") + '">' + h(l) + "</span>";
+        }).join("\n");
+        var et = etiquette ? " etiquetee" : "";
+        if (s.type === "refrain") return '<div class="section refrain' + et + '" role="group" aria-label="Refrain"><p>' + lignes + "</p></div>";
+        if (s.type === "pont") return '<div class="section pont' + et + '" role="group" aria-label="Pont"><p>' + lignes + "</p></div>";
+        var num = typeof s.numero === "number" ? '<span class="couplet-num" aria-label="Couplet ' + s.numero + '">' + s.numero + ".</span>" : "";
+        return '<div class="section couplet' + (num ? " numerote" : "") + et + '">' + num + "<p>" + lignes + "</p></div>";
+      }).join("\n");
+    }
+    function afficher() {
+      if (!donnees) return;
+      var m = location.hash.match(/^#\/([a-z0-9-]+)(?:\/(\d+))?$/);
+      var rec = m && donnees.recueils.filter(function (r) { return r.slug === m[1]; })[0];
+      var html;
+      if (!rec) {
+        majBarre("Accueil", BASE, "Mes chants");
+        html = '<h1 class="liste-titre">Mes chants</h1>' + ORNEMENT +
+          (donnees.recueils.length
+            ? '<nav class="gros-boutons" aria-label="Mes recueils">' + donnees.recueils.map(function (r) {
+                return '<a class="gros-bouton" href="#/' + h(r.slug) + '"><span class="gros-nom">' + h(r.nom) + '</span><span class="gros-detail">' +
+                  r.chants.length + " chant" + (r.chants.length > 1 ? "s" : "") + '</span><span class="gros-fleche" aria-hidden="true">›</span></a>';
+              }).join("") + "</nav>"
+            : '<p class="prive-vide">Votre espace est vide pour l’instant.</p>') +
+          '<p class="pied"><button type="button" class="btn-secondaire" data-verrouiller>Verrouiller l’espace</button></p>';
+        contenu.innerHTML = html;
+        window.scrollTo(0, 0);
+        return;
+      }
+      var i = m[2] ? rec.chants.map(function (c) { return c.numero; }).indexOf(parseInt(m[2], 10)) : -1;
+      if (i === -1) {
+        majBarre("Retour", "#/", rec.nom);
+        contenu.innerHTML = '<h1 class="liste-titre">Table des chants</h1>' + ORNEMENT + '<ol class="liste liste-prive">' +
+          rec.chants.map(function (c) {
+            return '<li id="p' + c.numero + '"><a href="#/' + h(rec.slug) + "/" + c.numero + '"><span class="num">' + c.numero +
+              '</span><span class="titre">' + h(c.titre) + "</span></a></li>";
+          }).join("") + "</ol>";
+        var dernier = sessionStorage.getItem("prive-dernier");
+        var cible = dernier && document.getElementById("p" + dernier);
+        if (cible) cible.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
+        return;
+      }
+      var c = rec.chants[i], prec = rec.chants[i - 1], suiv = rec.chants[i + 1];
+      try { sessionStorage.setItem("prive-dernier", c.numero); } catch (e) {}
+      majBarre("Table", "#/" + rec.slug, rec.nom);
+      contenu.innerHTML = '<article class="chant"><header class="chant-entete"><h1><span class="chant-num">' + c.numero +
+        '</span> <span class="chant-titre">' + h(c.titre) + "</span></h1>" +
+        (c.sous_titre ? '<p class="chant-sous-titre">' + h(c.sous_titre) + "</p>" : "") + ORNEMENT + "</header>" +
+        '<div class="paroles">' + sections(c) + "</div>" + (c.copyright ? '<p class="copyright">' + h(c.copyright) + "</p>" : "") + "</article>" +
+        '<nav class="nav-chant" aria-label="Chant précédent ou suivant">' +
+        (prec ? '<a class="nav-prec" href="#/' + h(rec.slug) + "/" + prec.numero + '" rel="prev" aria-label="Chant précédent : ' + prec.numero + '">‹ précédent</a>' : '<span class="nav-prec vide"></span>') +
+        '<span class="nav-num" aria-hidden="true">— ' + c.numero + " —</span>" +
+        (suiv ? '<a class="nav-suiv" href="#/' + h(rec.slug) + "/" + suiv.numero + '" rel="next" aria-label="Chant suivant : ' + suiv.numero + '">tournez la page ›</a>' : '<span class="nav-suiv vide"></span>') +
+        "</nav>";
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", afficher);
+    modeLecture();
+    var code = lireCode();
+    if (code) { formCode.hidden = true; ouvrir(code, !!(function () { try { return localStorage.getItem(CLE); } catch (e) { return null; } })(), true); }
+    else formCode.querySelector(".prive-champ").focus();
   }
 
   // ------------------------------------------------------------ hors ligne

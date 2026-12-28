@@ -5,7 +5,7 @@
 //
 // Aucune dépendance : uniquement Node.js.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -114,7 +114,7 @@ ${extraHead}
 </head>
 <body data-page="${type}" data-base="${BASE}">
 <header class="barre">
-  <div class="barre-gauche"><a class="barre-poisson" href="${BASE}" aria-label="Accueil"><svg viewBox="0 0 36 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 10Q17-5 33 18M2.5 10Q17 25 33 2"/></svg></a>${
+  <div class="barre-gauche"><a class="barre-poisson" href="${BASE}prive/" aria-label="Espace personnel"><svg viewBox="0 0 36 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 10Q17-5 33 18M2.5 10Q17 25 33 2"/></svg></a>${
     retour
       ? `<a class="barre-retour" href="${retour.href}">‹ ${esc(retour.texte)}</a>`
       : type === "accueil"
@@ -135,7 +135,7 @@ ${extraHead}
       <summary class="barre-btn barre-aa" aria-label="Réglages : taille du texte, thème">Aa</summary>
       <div class="reglages-panneau">
         ${
-          type === "chant"
+          type === "chant" || type === "prive"
             ? `<div class="taille" role="group" aria-label="Taille du texte">
           <span class="reglages-nom">Taille du texte</span>
           <button type="button" data-action="taille-moins" aria-label="Réduire le texte">A<small>−</small></button>
@@ -265,7 +265,7 @@ ${formulaireNumero(rec)}
     const sections = c.sections
       .map((s) => {
         // une mention imprimée (« Refrain », « Pont : »…) en tête de section sert d'intitulé
-        const etiquette = /^(Refrain|Pont|Pré-refrain)\b/.test(s.lignes[0]) && s.lignes[0].length < 20;
+        const etiquette = /^(Refrain|Pont|Pré-refrain)\s*(:|\(x\s*\d+\))?$/.test(s.lignes[0]);
         const lignes = s.lignes
           .map((l, i) => `<span class="ligne${i === 0 && etiquette ? " etiquette" : ""}">${esc(l)}</span>`)
           .join("\n");
@@ -333,6 +333,41 @@ ${ORNEMENT}
   })
 );
 
+// Espace personnel : chants chiffrés (data/prives.chiffre.json), lisibles seulement avec le code
+const FICHIER_PRIVE = join(ROOT, "data", "prives.chiffre.json");
+let priveNom = "";
+if (existsSync(FICHIER_PRIVE)) {
+  const env = JSON.parse(readFileSync(FICHIER_PRIVE, "utf8"));
+  for (const k of ["version", "iterations", "sel", "iv", "donnees"])
+    if (env[k] === undefined) throw new Error(`data/prives.chiffre.json : champ « ${k} » manquant`);
+  const txt = JSON.stringify(env);
+  priveNom = `prive/donnees.${hash(txt)}.json`;
+  ecrire(priveNom, txt);
+}
+ecrire(
+  join("prive", "index.html"),
+  page({
+    titre: `Espace personnel — ${NOM_SITE}`,
+    type: "prive",
+    extraHead: '<meta name="robots" content="noindex, nofollow">',
+    corps: `<div class="prive" data-prive="${priveNom ? BASE + priveNom : ""}">
+<form class="prive-code" autocomplete="off">
+  <h1 class="liste-titre">Espace personnel</h1>
+  ${ORNEMENT}
+  <label class="aller-label" for="code-prive">Code d’accès</label>
+  <div class="aller-ligne">
+    <input id="code-prive" class="prive-champ" name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code">
+    <button type="submit" class="btn-principal">Entrer</button>
+  </div>
+  <label class="prive-souvenir"><input type="checkbox" name="souvenir" checked> Rester connecté sur cet appareil</label>
+  <p class="aller-message" role="status" aria-live="polite"></p>
+</form>
+<div class="prive-contenu" hidden></div>
+</div>
+<noscript><p>L’espace personnel nécessite JavaScript.</p></noscript>`,
+  })
+);
+
 // Page introuvable (aussi utilisée hors ligne)
 ecrire(
   "404.html",
@@ -393,16 +428,17 @@ ecrire(
 const pages = [
   "",
   "recherche/",
+  "prive/",
   "404.html",
   ...RECUEILS.flatMap((r) => [`${r.slug}/`, ...parRecueil.get(r.id).map((c) => `${r.slug}/${c.numero}/`)]),
 ];
 const fichiers = [cssNom, jsNom, indexNom, "manifest.webmanifest", "icones/icone.svg", "icones/icone-32.png", "icones/icone-192.png", "icones/icone-180.png", ...POLICES];
-const precache = [...fichiers, ...pages].map((p) => BASE + p);
+const precache = [...fichiers, ...(priveNom ? [priveNom] : []), ...pages].map((p) => BASE + p);
 // la version tient compte aussi des icônes et polices : les changer met à jour le cache des téléphones
 const binaires = createHash("sha256");
 for (const dossier of ["icones", "polices"])
   for (const f of readdirSync(join(SRC, dossier)).sort()) binaires.update(f).update(readFileSync(join(SRC, dossier, f)));
-const version = hash(binaires.digest("hex") + css + js + indexJson + JSON.stringify(chants) + BASE + readFileSync(join(SRC, "sw.js"), "utf8") + readFileSync(join(ROOT, "scripts", "build.mjs"), "utf8"));
+const version = hash(binaires.digest("hex") + priveNom + css + js + indexJson + JSON.stringify(chants) + BASE + readFileSync(join(SRC, "sw.js"), "utf8") + readFileSync(join(ROOT, "scripts", "build.mjs"), "utf8"));
 ecrire(
   "sw.js",
   readFileSync(join(SRC, "sw.js"), "utf8")
