@@ -445,3 +445,8 @@ mark { background: color-mix(in srgb, var(--rouge) 18%, transparent); color: inh
   .barre, .nav-chant, dialog, .onglets, .aller-bas { display: none !important; }
   main { padding: 0; }
 }
+
+/* accueil : choix anciens / nouveaux HEC (visible seulement une fois connecté) */
+.hec-version { max-width: 15rem; margin: 1.25rem auto 0; text-align: center; font-size: 0.85rem; }
+.hec-version .aller-label { margin-bottom: 0.3rem; }
+.hec-version .choix span { min-height: 2rem; letter-spacing: 0.08em; }

@@ -75,11 +75,24 @@ function plages(nums) {
   return out;
 }
 
+// Espace personnel : chants chiffrés (data/prives.chiffre.json), lisibles seulement avec le code
+const FICHIER_PRIVE = join(ROOT, "data", "prives.chiffre.json");
+let priveNom = "";
+if (existsSync(FICHIER_PRIVE)) {
+  const env = JSON.parse(readFileSync(FICHIER_PRIVE, "utf8"));
+  for (const k of ["version", "iterations", "sel", "iv", "donnees"])
+    if (env[k] === undefined) throw new Error(`data/prives.chiffre.json : champ « ${k} » manquant`);
+  const txt = JSON.stringify(env);
+  priveNom = `prive/donnees.${hash(txt)}.json`;
+  ecrire(priveNom, txt);
+  // images chiffrées des partitions (chargées à la demande, pas mises en cache d'avance)
+  if (existsSync(join(ROOT, "data", "prives"))) cpSync(join(ROOT, "data", "prives"), join(DIST, "prive", "p"), { recursive: true });
+}
 // ---------------------------------------------------------------- gabarit commun
 // petit ornement typographique : filet — losange — filet
 const ORNEMENT = `<div class="ornement" aria-hidden="true"><span></span></div>`;
 
-function page({ titre, description = "", corps, recueil = null, type, extraHead = "", retour = null }) {
+function page({ titre, description = "", corps, recueil = null, type, extraHead = "", retour = null, versNouveaux = null }) {
   const accent = recueil ? recueil.slug : "neutre";
   return `<!DOCTYPE html>
 <html lang="fr" data-recueil="${accent}">
@@ -106,7 +119,14 @@ ${description ? `<meta name="description" content="${esc(description)}">` : ""}
       var t = localStorage.getItem("theme");
       if (t === "clair" || t === "sombre") document.documentElement.dataset.theme = t;
       var z = parseFloat(localStorage.getItem("taille"));
-      if (z) document.documentElement.style.setProperty("--taille", z);
+      if (z) document.documentElement.style.setProperty("--taille", z);${
+        versNouveaux && priveNom
+          ? `
+      // connecté (code mémorisé) et « Nouveaux HEC » choisis : on ouvre le nouveau recueil
+      if ((localStorage.getItem("code-prive") || sessionStorage.getItem("code-prive")) && localStorage.getItem("hec-version") !== "anciens")
+        location.replace("${BASE}prive/#/${versNouveaux}");`
+          : ""
+      }
     } catch (e) {}
   })();
 </script>
@@ -170,7 +190,7 @@ ${corps}
     </div>
   </form>
 </dialog>
-<script>window.RECUEILS=${JSON.stringify(
+<script>window.PRIVE=${JSON.stringify(priveNom ? BASE + priveNom : "")};window.RECUEILS=${JSON.stringify(
     Object.fromEntries(RECUEILS.map((r) => [r.slug, { nom: r.nom, plages: plages(parRecueil.get(r.id).map((c) => c.numero)) }]))
   )};</script>
 <script src="${BASE}${jsNom}" defer></script>
@@ -221,6 +241,13 @@ ${ORNEMENT}
   </a>`
   ).join("\n  ")}
 </nav>
+<div class="hec-version" hidden>
+  <p class="aller-label">Recueil HEC</p>
+  <div class="choix-recueil" role="radiogroup" aria-label="Version du recueil HEC">
+    <label class="choix"><input type="radio" name="hec-version" value="nouveaux"><span>Nouveaux (2022)</span></label>
+    <label class="choix"><input type="radio" name="hec-version" value="anciens"><span>Anciens</span></label>
+  </div>
+</div>
 ${formulaireNumero(null)}
 <p class="pied">Fonctionne sans connexion une fois ouvert. Ajoutez-le à l’écran d’accueil de votre téléphone.</p>`,
   })
@@ -237,6 +264,7 @@ for (const rec of RECUEILS) {
       recueil: rec,
       type: "liste",
       retour: { href: BASE, texte: "Accueil" },
+      versNouveaux: rec.slug === "hec" ? "nouveaux-hec" : null,
       corps: `<h1 class="liste-titre">Table des chants</h1>
 ${ORNEMENT}
 <nav class="onglets" aria-label="Recueils et recherche">
@@ -286,6 +314,7 @@ ${formulaireNumero(rec)}
         recueil: rec,
         type: "chant",
         retour: { href: `${url(rec.slug)}#n${c.numero}`, texte: "Table" },
+        versNouveaux: rec.slug === "hec" ? `nouveaux-hec/${c.numero}` : null,
         corps: `<article class="chant" data-recueil="${rec.slug}" data-numero="${c.numero}">
 <header class="chant-entete">
   <h1><span class="chant-num">${c.numero}</span> <span class="chant-titre">${esc(c.titre)}</span></h1>
@@ -333,19 +362,6 @@ ${ORNEMENT}
   })
 );
 
-// Espace personnel : chants chiffrés (data/prives.chiffre.json), lisibles seulement avec le code
-const FICHIER_PRIVE = join(ROOT, "data", "prives.chiffre.json");
-let priveNom = "";
-if (existsSync(FICHIER_PRIVE)) {
-  const env = JSON.parse(readFileSync(FICHIER_PRIVE, "utf8"));
-  for (const k of ["version", "iterations", "sel", "iv", "donnees"])
-    if (env[k] === undefined) throw new Error(`data/prives.chiffre.json : champ « ${k} » manquant`);
-  const txt = JSON.stringify(env);
-  priveNom = `prive/donnees.${hash(txt)}.json`;
-  ecrire(priveNom, txt);
-  // images chiffrées des partitions (chargées à la demande, pas mises en cache d'avance)
-  if (existsSync(join(ROOT, "data", "prives"))) cpSync(join(ROOT, "data", "prives"), join(DIST, "prive", "p"), { recursive: true });
-}
 ecrire(
   join("prive", "index.html"),
   page({

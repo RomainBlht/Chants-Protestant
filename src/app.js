@@ -16,6 +16,32 @@
   function stocker(cle, val) { try { localStorage.setItem(cle, val); } catch (e) {} }
   function lire(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
 
+  // ------------------------------------------------------------ nouveaux HEC (chiffrés, visibles une fois connecté)
+  var PRIVE = window.PRIVE || "";
+  var NHEC = "nouveaux-hec";
+  function codeMemorise() { try { return localStorage.getItem("code-prive") || sessionStorage.getItem("code-prive"); } catch (e) { return null; } }
+  function connecte() { return !!(PRIVE && codeMemorise()); }
+  function modeNouveaux() { return connecte() && lire("hec-version") !== "anciens"; }
+  function urlNouveau(n) { return BASE + "prive/#/" + NHEC + (n ? "/" + n : ""); }
+  function deb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  // déchiffre le fichier de l'espace personnel ; renvoie { cle, donnees }
+  function dechiffrer(code, env) {
+    var enc = new TextEncoder(), cle;
+    return crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: deb64(env.sel), iterations: env.iterations }, base,
+          { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      })
+      .then(function (k) { cle = k; return crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64(env.iv) }, k, deb64(env.donnees)); })
+      .then(function (b) { return { cle: cle, donnees: JSON.parse(new TextDecoder().decode(b)) }; });
+  }
+  if (modeNouveaux() && RECUEILS.hec) {
+    // numéros des nouveaux HEC, mémorisés au dernier déchiffrement (sinon : on laisse l'espace perso vérifier)
+    var nums = null;
+    try { nums = JSON.parse(lire("nhec-numeros")); } catch (e) {}
+    RECUEILS.hec.numeros = nums && nums.length ? nums : null;
+  }
+
   // ------------------------------------------------------------ thème clair / sombre
   function themeEffectif() {
     if (root.dataset.theme) return root.dataset.theme;
@@ -61,7 +87,7 @@
   }
 
   // ------------------------------------------------------------ aller au numéro
-  function urlChant(slug, n) { return BASE + slug + "/" + n + "/"; }
+  function urlChant(slug, n) { return slug === "hec" && modeNouveaux() ? urlNouveau(n) : BASE + slug + "/" + n + "/"; }
   function allerA(form) {
     var champ = form.querySelector(".aller-numero");
     var msg = form.querySelector(".aller-message");
@@ -71,7 +97,7 @@
     var info = RECUEILS[slug];
     if (!info) { msg.textContent = "Choisissez un recueil."; return false; }
     if (!n) { msg.textContent = "Tapez un numéro."; champ.focus(); return false; }
-    if (info.numeros.indexOf(n) === -1) {
+    if (info.numeros && info.numeros.indexOf(n) === -1) {
       var max = info.numeros[info.numeros.length - 1];
       msg.textContent = "Pas de chant n°" + n + " dans " + info.nom + " (1 à " + max + ").";
       champ.select();
@@ -142,6 +168,35 @@
     modeLecture();
   }
 
+  // ------------------------------------------------------------ accueil : anciens ou nouveaux HEC
+  if (PAGE === "accueil") {
+    var choixHec = document.querySelector(".hec-version");
+    var boutonHec = document.querySelector(".gros-hec");
+    var detailHec = boutonHec && boutonHec.querySelector(".gros-detail");
+    var detailOrig = detailHec ? detailHec.textContent : "";
+    var majHec = function () {
+      if (!boutonHec) return;
+      if (modeNouveaux()) {
+        boutonHec.setAttribute("href", urlNouveau());
+        var nb = RECUEILS.hec.numeros ? RECUEILS.hec.numeros.length : 0;
+        detailHec.textContent = "Nouveaux (2022)" + (nb ? " · " + nb + " chants" : "");
+      } else {
+        boutonHec.setAttribute("href", BASE + "hec/");
+        detailHec.textContent = detailOrig;
+      }
+    };
+    if (choixHec && connecte()) {
+      choixHec.hidden = false;
+      var v = choixHec.querySelector('input[value="' + (lire("hec-version") === "anciens" ? "anciens" : "nouveaux") + '"]');
+      if (v) v.checked = true;
+      choixHec.addEventListener("change", function (e) {
+        stocker("hec-version", e.target.value);
+        location.reload();
+      });
+    }
+    majHec();
+  }
+
   // ------------------------------------------------------------ recherche
   function normaliser(s) {
     return s
@@ -188,6 +243,20 @@
     fetch("__INDEX_RECHERCHE__")
       .then(function (r) { return r.json(); })
       .then(function (data) {
+        if (!modeNouveaux()) return data;
+        // connecté : les HEC cherchés sont les nouveaux (déchiffrés ici, jamais envoyés ailleurs)
+        return fetch(PRIVE).then(function (r) { return r.json(); })
+          .then(function (env) { return dechiffrer(codeMemorise(), env); })
+          .then(function (x) {
+            var rec = x.donnees.recueils.filter(function (r) { return r.slug === NHEC; })[0];
+            if (!rec) return data;
+            return rec.chants.map(function (c) {
+              return { r: "hec", n: c.numero, t: c.titre, l: (c.sections || []).reduce(function (a, s) { return a.concat(s.lignes); }, []) };
+            }).concat(data.filter(function (c) { return c.r !== "hec"; }));
+          })
+          .catch(function () { return data; });
+      })
+      .then(function (data) {
         index = data.map(function (c) {
           return { c: c, t: normaliser(c.t), l: c.l.map(normaliser), tout: normaliser(c.t + " " + c.l.join(" ")) };
         });
@@ -214,7 +283,7 @@
       if (/^\d{1,4}$/.test(brut)) {
         var n = parseInt(brut, 10);
         Object.keys(RECUEILS).forEach(function (slug) {
-          if (RECUEILS[slug].numeros.indexOf(n) === -1) return;
+          if (RECUEILS[slug].numeros && RECUEILS[slug].numeros.indexOf(n) === -1) return;
           var e = index.find(function (x) { return x.c.r === slug && x.c.n === n; });
           html += '<li class="res-num-direct"><a href="' + urlChant(slug, n) + '"><span class="res-tete"><span class="badge badge-' + slug + '">' +
             RECUEILS[slug].nom + '</span><span class="res-num">' + n + '</span><span class="res-titre">' + echapper(e ? e.c.t : "") + "</span></span></a></li>";
@@ -267,20 +336,6 @@
     var urlsImages = [];
     var CLE = "code-prive";
 
-    function deb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-    function dechiffrer(code, env) {
-      var enc = new TextEncoder();
-      return crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"])
-        .then(function (base) {
-          return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: deb64(env.sel), iterations: env.iterations }, base,
-            { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-        })
-        .then(function (k) {
-          cleAes = k;
-          return crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64(env.iv) }, k, deb64(env.donnees));
-        })
-        .then(function (b) { return JSON.parse(new TextDecoder().decode(b)); });
-    }
     function lireCode() { try { return localStorage.getItem(CLE) || sessionStorage.getItem(CLE); } catch (e) { return null; } }
     function oublierCode() { try { localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); } catch (e) {} }
 
@@ -291,8 +346,11 @@
       fetch(boite.dataset.prive)
         .then(function (r) { return r.json(); })
         .then(function (env) { return dechiffrer(code, env); })
-        .then(function (d) {
-          donnees = d;
+        .then(function (x) {
+          cleAes = x.cle;
+          donnees = x.donnees;
+          var nh = donnees.recueils.filter(function (r) { return r.slug === NHEC; })[0];
+          if (nh) stocker("nhec-numeros", JSON.stringify(nh.chants.map(function (c) { return c.numero; })));
           try {
             if (souvenir) localStorage.setItem(CLE, code); else { localStorage.removeItem(CLE); sessionStorage.setItem(CLE, code); }
           } catch (e) {}
@@ -389,11 +447,16 @@
       var m = location.hash.match(/^#\/([a-z0-9-]+)(?:\/(\d+))?$/);
       var rec = m && donnees.recueils.filter(function (r) { return r.slug === m[1]; })[0];
       var html;
+      // les nouveaux HEC s'affichent comme le recueil HEC du site (et non comme un recueil de l'espace perso)
+      var nouveaux = rec && rec.slug === NHEC;
+      root.dataset.recueil = nouveaux ? "hec" : "neutre";
+      var nomRec = nouveaux ? "Hymnes et Cantiques" : rec && rec.nom;
       if (!rec) {
+        var mesRecueils = donnees.recueils.filter(function (r) { return r.slug !== NHEC; });
         majBarre("Accueil", BASE, "Mes chants");
         html = '<h1 class="liste-titre">Mes chants</h1>' + ORNEMENT +
-          (donnees.recueils.length
-            ? '<nav class="gros-boutons" aria-label="Mes recueils">' + donnees.recueils.map(function (r) {
+          (mesRecueils.length
+            ? '<nav class="gros-boutons" aria-label="Mes recueils">' + mesRecueils.map(function (r) {
                 return '<a class="gros-bouton" href="#/' + h(r.slug) + '"><span class="gros-nom">' + h(r.nom) + '</span><span class="gros-detail">' +
                   r.chants.length + " chant" + (r.chants.length > 1 ? "s" : "") + '</span><span class="gros-fleche" aria-hidden="true">›</span></a>';
               }).join("") + "</nav>"
@@ -405,7 +468,7 @@
       }
       var i = m[2] ? rec.chants.map(function (c) { return c.numero; }).indexOf(parseInt(m[2], 10)) : -1;
       if (i === -1) {
-        majBarre("Retour", "#/", rec.nom);
+        majBarre(nouveaux ? "Accueil" : "Retour", nouveaux ? BASE : "#/", nomRec);
         contenu.innerHTML = '<h1 class="liste-titre">Table des chants</h1>' + ORNEMENT + '<ol class="liste liste-prive">' +
           rec.chants.map(function (c) {
             return '<li id="p' + c.numero + '"><a href="#/' + h(rec.slug) + "/" + c.numero + '"><span class="num">' + c.numero +
@@ -418,7 +481,7 @@
       }
       var c = rec.chants[i], prec = rec.chants[i - 1], suiv = rec.chants[i + 1];
       try { sessionStorage.setItem("prive-dernier", c.numero); } catch (e) {}
-      majBarre("Table", "#/" + rec.slug, rec.nom);
+      majBarre("Table", "#/" + rec.slug, nomRec);
       var aParoles = c.sections && c.sections.length > 0;
       var aPartition = c.partition && c.partition.length > 0;
       var vue = !aPartition ? "paroles" : !aParoles ? "partition" : lireVue();

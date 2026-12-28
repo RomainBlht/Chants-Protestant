@@ -99,6 +99,11 @@ le navigateur. Il n'apparaît ni dans la recherche ni dans les listes publiques.
   téléchargées d'avance. Recueil actuel : « Nouveaux HEC » (Hymnes et Cantiques 2022, EBLC, 304 chants,
   partitions + paroles ; couplet 1 et refrains relus sur les portées, retours à la ligne reconstitués d'après
   les autres couplets ; « Gloire à ton nom, etc. » imprimé = section refrain de rappel) — usage personnel uniquement, conformément à sa notice.
+- **Nouveaux HEC à la place des anciens** : une fois connecté (code mémorisé sur l'appareil), les pages
+  `/hec/…`, le bouton HEC de l'accueil, l'accès par numéro et la recherche mènent aux nouveaux HEC
+  (`/prive/#/nouveaux-hec/N`, même numéro). Un petit choix « Nouveaux (2022) / Anciens » sur l'accueil
+  (visible seulement une fois connecté, mémorisé dans `hec-version`) permet de revenir aux anciens.
+  Sans le code, le site public montre les anciens HEC. Les nouveaux HEC ne sont plus listés dans « Mes chants ».
 - Le code est demandé au responsable ; ne l'écrire dans aucun fichier du dépôt. Sans le code, le
   contenu est perdu (il n'y a pas de copie en clair).
 
