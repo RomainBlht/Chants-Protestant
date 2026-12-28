@@ -461,7 +461,7 @@
           ? '<div class="prive-bienvenue" role="status"><p class="prive-bienvenue-titre">Vous êtes connecté.</p>' +
             "<p>Sur cet appareil, le recueil <strong>HEC</strong> affiche maintenant les <strong>nouveaux Hymnes et Cantiques (2022)</strong> " +
             "à la place des anciens : accueil, numéros, recherche. Chaque chant a ses paroles et sa partition (glissez le doigt de côté pour passer de l’un à l’autre).</p>" +
-            "<p>Les numéros ne sont pas les mêmes que dans l’ancien recueil. Pour revenir aux anciens HEC, utilisez le choix « Nouveaux / Anciens » sur la page d’accueil.</p>" +
+            "<p>Les numéros ne sont pas les mêmes que dans l’ancien recueil. Pour revenir aux anciens HEC, utilisez le choix « Anciens / Nouveaux » sur la page d’accueil.</p>" +
             '<p class="prive-bienvenue-actions"><a class="btn-principal" href="#/' + NHEC + '">Ouvrir les nouveaux HEC</a> ' +
             '<a class="btn-secondaire" href="' + BASE + '">Accueil</a></p></div>'
           : "") +

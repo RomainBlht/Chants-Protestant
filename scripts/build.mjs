@@ -244,8 +244,8 @@ ${ORNEMENT}
 <div class="hec-version" hidden>
   <p class="aller-label">Recueil HEC</p>
   <div class="choix-recueil" role="radiogroup" aria-label="Version du recueil HEC">
-    <label class="choix"><input type="radio" name="hec-version" value="nouveaux"><span>Nouveaux (2022)</span></label>
     <label class="choix"><input type="radio" name="hec-version" value="anciens"><span>Anciens</span></label>
+    <label class="choix"><input type="radio" name="hec-version" value="nouveaux"><span>Nouveaux (2022)</span></label>
   </div>
 </div>
 ${formulaireNumero(null)}
