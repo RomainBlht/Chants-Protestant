@@ -356,7 +356,7 @@ ecrire(
   ${ORNEMENT}
   <label class="aller-label" for="code-prive">Code d’accès</label>
   <div class="aller-ligne">
-    <input id="code-prive" class="prive-champ" name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code">
+    <input id="code-prive" class="prive-champ" name="code" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code">
     <button type="submit" class="btn-principal">Entrer</button>
   </div>
   <label class="prive-souvenir"><input type="checkbox" name="souvenir" checked> Rester connecté sur cet appareil</label>
