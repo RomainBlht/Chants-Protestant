@@ -363,6 +363,24 @@
     contenu.addEventListener("change", function (e) {
       if (e.target.name === "vue") { try { localStorage.setItem("prive-vue", e.target.value); } catch (x) {} afficher(); }
     });
+    // glisser le doigt de côté (vers la droite ou la gauche) : bascule Paroles ⇄ Partition
+    var depart = null;
+    contenu.addEventListener("touchstart", function (e) {
+      depart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null;
+    }, { passive: true });
+    contenu.addEventListener("touchmove", function (e) { if (e.touches.length > 1) depart = null; }, { passive: true });
+    contenu.addEventListener("touchend", function (e) {
+      if (!depart || e.changedTouches.length !== 1) return;
+      var dx = e.changedTouches[0].clientX - depart.x, dy = e.changedTouches[0].clientY - depart.y;
+      var zoome = window.visualViewport && window.visualViewport.scale > 1.05;
+      var d = depart; depart = null;
+      if (zoome || Date.now() - d.t > 800 || Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      var autre = contenu.querySelector('input[name="vue"]:not(:checked):not(:disabled)');
+      if (!autre) return;
+      autre.checked = true;
+      try { localStorage.setItem("prive-vue", autre.value); } catch (x) {}
+      afficher();
+    });
 
     function afficher() {
       if (!donnees) return;
@@ -408,7 +426,8 @@
         ? '<div class="choix-recueil vue-choix" role="radiogroup" aria-label="Affichage">' +
           '<label class="choix"><input type="radio" name="vue" value="paroles"' + (vue === "paroles" ? " checked" : "") + (aParoles ? "" : " disabled") +
           '><span>Paroles</span></label><label class="choix"><input type="radio" name="vue" value="partition"' + (vue === "partition" ? " checked" : "") +
-          "><span>Partition</span></label></div>" + (aParoles ? "" : '<p class="vue-info">Paroles pas encore saisies pour ce chant.</p>')
+          "><span>Partition</span></label></div>" +
+          (aParoles ? '<p class="vue-info vue-astuce">Glissez le doigt de côté pour passer de l’un à l’autre.</p>' : '<p class="vue-info">Paroles pas encore saisies pour ce chant.</p>')
         : "";
       contenu.innerHTML = '<article class="chant"><header class="chant-entete"><h1><span class="chant-num">' + c.numero +
         '</span> <span class="chant-titre">' + h(c.titre) + "</span></h1>" +

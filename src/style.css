@@ -426,6 +426,8 @@ mark { background: color-mix(in srgb, var(--rouge) 18%, transparent); color: inh
 .vue-choix { max-width: 16rem; margin: 0 auto; }
 .vue-choix input:disabled + span { opacity: 0.4; }
 .vue-info { margin: 0.4rem 0 0; color: var(--texte-doux); font-style: italic; font-size: 0.95rem; }
+.vue-astuce { display: none; font-size: 0.85rem; }
+@media (pointer: coarse) { .vue-astuce { display: block; } }
 .partition { margin: 1rem -0.75rem 0; }
 .partition-page { display: block; width: 100%; height: auto; margin: 0 auto 0.75rem; max-width: 34rem; mix-blend-mode: multiply; }
 .partition-page.chargement { aspect-ratio: 866 / 1260; background: var(--fond-2); }
